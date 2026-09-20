@@ -1,0 +1,21 @@
+<h1>Dashboard</h1>
+
+<div>
+  <h2>Your Courses:</h2>
+  <ul>
+    {% for course in dashcourses %}
+      <li>{{ course.name }} - {% if course in student.courses_completed.all %} Completed {% else %} In Progress {% endif %}</li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div>
+  <h2>Certificate Status:</h2>
+  {% if not certificate_status.is_completed %}
+    <p>You have not completed your course. No certificate is available.</p>
+  {% elif not certificate_status.is_approved %}
+    <p>Your certificate request is pending admin approval.</p>
+  {% else %}
+    <p>Your certificate has been approved! <a href="{% url 'certificate_generate' %}">Download Certificate</a></p>
+  {% endif %}
+</div>

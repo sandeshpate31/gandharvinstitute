@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drama Institute Admission Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Existing CSS styles... */
+
+        section {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            max-width: 800px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .main-heading {
+            text-align: center;
+            font-size: 2.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+        }
+
+        .section-heading {
+            font-size: 1.5em;
+            color: #ff5722;
+            margin-bottom: 5px;
+        }
+
+        .line {
+            height: 2px;
+            background: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.95em;
+            margin-bottom: 5px;
+            color: #0056b3;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #0056b3;
+        }
+
+        /* Modal styles */
+        .validation-message {
+            display: none; /* Hidden by default */
+            position: fixed; /* Stay in place */
+            z-index: 1000; /* Sit on top */
+            left: 0;
+            top: 0;
+            width: 100%; /* Full width */
+            height: 100%; /* Full height */
+            overflow: auto; /* Enable scroll if needed */
+            background-color: rgba(0, 0, 0, 0.5); /* Black w/ opacity */
+            animation: fadeIn 0.5s; /* Fade in animation */
+            text-align: center;
+            padding: 20px;
+        }
+
+        .validation-content {
+            background-color: #fff;
+            margin: 15% auto; /* 15% from the top and centered */
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%; /* Could be more or less, depending on screen size */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            animation: scaleIn 0.5s; /* Scale in animation */
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); }
+            to { transform: scale(1); }
+        }
+
+        .back-button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #0056b3;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <section>
+        <div class="container">
+            <h1 class="main-heading">
+                🎭 Drama Institute Admission Form
+            </h1>
+
+            <!-- Form Section -->
+            <form id="admission-form" class="form-section">
+                <div class="form-section">
+                    <h2 class="section-heading">Personal Details</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" placeholder="Enter first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" placeholder="Enter last name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" placeholder="Enter age" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="" disabled selected>Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="father-name">Father's Full Name</label>
+                            <input type="text" id="father-name" placeholder="Enter father's full name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="father-occupation">Father's Occupation</label>
+                            <input type="text" id="father-occupation" placeholder="Enter father's occupation" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="father-contact">Father's Contact Number</label>
+                            <input type="text" id="father-contact" placeholder="Enter father's contact number" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address Details -->
+                <div class="form-section">
+                    <h2 class="section-heading">Address Details</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="permanent-address">Permanent Address</label>
+                            <input type="text" id="permanent-address" placeholder="Enter permanent address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="temporary-address">Temporary Address</label>
+                            <input type="text" id="temporary-address" placeholder="Enter temporary address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" placeholder="Enter city" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <input type="text" id="state" placeholder="Enter state" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" placeholder="Enter country" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">Pincode</label>
+                            <input type="text" id="pincode" placeholder="Enter pincode" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Academic Details -->
+                <div class="form-section">
+                    <h2 class="section-heading">Academic Details</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="previous-school">Previous School</label>
+                            <input type="text" id="previous-school" placeholder="Enter previous school" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="qualification">Qualification</label>
+                            <input type="text" id="qualification" placeholder="Enter qualification" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="degree-name">Degree Name</label>
+                            <input type="text" id="degree-name" placeholder="Enter degree name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Drama Background Information -->
+                <div class="form-section">
+                    <h2 class="section-heading">Drama Background Information</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="drama-training">Previous Training in Drama</label>
+                            <input type="text" id="drama-training" placeholder="Enter training details" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="theatre-experience">Theatre Experience</label>
+                            <input type="text" id="theatre-experience" placeholder="Enter theatre experience" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="performance-experience">Performance Experience</label>
+                            <input type="text" id="performance-experience" placeholder="Enter performance experience" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="special-skills">Special Skills (e.g., dance, music)</label>
+                            <input type="text" id="special-skills" placeholder="Enter special skills" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="acting-group">Participation in Acting Groups/Societies</label>
+                            <input type="text" id="acting-group" placeholder="Enter details" required>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
+                
+                <!-- Course Selection -->
+                <div class="form-section">
+                    <h2 class="section-heading">Course Selection</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="desired-course">Select Desired Course</label>
+                            <select id="desired-course" required>
+                                <option value="" disabled selected>Select Course</option>
+                                <option value="acting">Acting</option>
+                                <option value="dancing">Dancing</option>
+                                <option value="costume">Costume Design</option>
+                                <option value="set">Set Design</option>
+                                <option value="property">Property Management</option>
+                                <option value="singing">Singing</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience-level">Experience Level</label>
+                            <select id="experience-level" required>
+                                <option value="" disabled selected>Select Level</option>
+                                <option value="basic">Basic</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Document Upload -->
+                <div class="form-section">
+                    <h2 class="section-heading">Document Upload</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="photo-upload">Upload Passport-sized Photo</label>
+                            <input type="file" id="photo-upload" accept="image/*" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signature-upload">Upload Signature</label>
+                            <input type="file" id="signature-upload" accept="image/*" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Step -->
+                <div class="form-section">
+                    <h2 class="section-heading">Terms and Conditions</h2>
+                    <div class="line"></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the terms and conditions</label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">Submit Application</button>
+            </form>
+
+            <!-- Validation Message Section -->
+            <div id="validation-message" class="validation-message">
+                <div class="validation-content">
+                    <h2>Application Submitted Successfully!</h2>
+                    <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+                    <button class="back-button" onclick="goBack()">Back to Form</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('admission-form').onsubmit = function(event) {
+            event.preventDefault(); // Prevent the form from submitting normally
+
+            // Here you can add your form validation logic
+
+            // Show validation message
+            document.getElementById('admission-form').style.display = 'none'; // Hide the form
+            document.getElementById('validation-message').style.display = 'block'; // Show the validation message
+        };
+
+        function goBack() {
+            document.getElementById('admission-form').style.display = 'block'; // Show the form again
+            document.getElementById('validation-message').style.display = 'none'; // Hide the validation message
+        }
+    </script>
+</body>
+</html>

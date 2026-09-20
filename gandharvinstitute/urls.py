@@ -19,6 +19,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import path
 from gandharvinstitute import views
+from . import views
 
 
 
@@ -39,19 +40,35 @@ urlpatterns = [
     path('play/', views.play, name="play"),
     path('dancing/', views.dancing, name="dancing"),
     path('acting/', views.acting, name="acting"),
-    path('singing/', views.singing, name="acting"),
+    path('singing/', views.singing, name="singing"),
     path('costume/', views.costume, name="acting"),
     path('set/', views.set, name="acting"),
     path('flimmaking/', views.flimmaking, name="flimaking"),
     path('dash/', views.dashboard, name="dashboard"),
     path('dashcourse/', views.dashboardcourse, name="dashboardcourse"),
     path('dashprofile/', views.dashprofile, name="profile"),
-    path('dashregister/', views.dashregister, name="dashregister"),
+    # path('dashregister/', views.dashregister, name="dashregister"),
+    path('dashregiter/', views.dashregiter, name="dashregiter"),
+
     path('dashtrainer/', views.dashteacher, name="teacher"),
     path('dashupdate/', views.dashupdate, name="update"),
     path('dashhelp/', views.dashhelp, name="help"),
-      path('contact/', views.contact, name="help"),
+    path('contact/', views.contact, name="contact"),
+    path('success/', views.success, name='success'),
+    # path('payment/', views.payment, name='payment'),
+    # path('paynow/', views.paynow, name='paynow'),
+    # path('saveenquiry/', views.saveEnquiry, name='saveenquiry'),
 
+
+
+
+   path("payment_page/", views.payment_page, name="payment_page"),
+   path("create_order/<int:payment_id>/", views.create_order, name="create_order"),
+   path("payment_success/", views.payment_success, name="payment_success"),
+   path("generate_receipt/<int:payment_id>/", views.generate_receipt, name="generate_receipt"),  # New URL for receipt
+
+
+    
     # path('homepage/',views.homepage),
     path('course-me/', views.courseme),
    

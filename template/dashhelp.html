@@ -21,7 +21,7 @@
    
    <section class="flex">
 
-      <a class="navbar-brand" href="home.html"><img class="logo" src="posters/Gandharva (1) new.png" alt="" width="100px"
+      <a class="navbar-brand" href="home.html"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt="" width="100px"
          height="200px"></a>
 
       <form action="search.html" method="post" class="search-form">
@@ -37,21 +37,33 @@
       </div>
 
       <div class="profile">
-         <img src="images/pic-1.jpg" class="image" alt="">
-         <h3 class="name">shaikh anas</h3>
-         <p class="role">student</p>
-         <a href="/dashprofile" class="btn">view profile</a>
-         <div class="flex-btn">
-            <a href="/login" class="option-btn">logout</a>
-            <a href="/dashregister" class="option-btn">register</a>
-         </div>
-      </div>
+        <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
+        <h3 class="name"> {{request.user}}</h3>
+        <p class="role">student</p>
+        <a href="/dashprofile" class="btn" >view profile</a>
+        <div class="flex-btn">
+           <a href="/login" class="option-btn">logout</a>
+           <a href="/dashregiter" class="option-btn">register</a>
+        </div>
+     </div>
 
-   </section>
+  </section>
 
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const subpageProfileImage = document.getElementById("subpage-profile");
+
+    // Load the saved image from localStorage
+    const savedImage = localStorage.getItem("pro");
+    if (savedImage) {
+        subpageProfileImage.src = savedImage;
+    }
+});
+</script>
 </header>   
 
-<div class="side-bar">
+<!-- <div class="side-bar">
 
    <div id="close-btn">
       <i class="fas fa-times"></i>
@@ -67,70 +79,116 @@
    <nav class="navbar">
       <a href="/dash"><i class="fas fa-home"></i><span>dashboard</span></a>
       <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>courses</span></a>
-      <a href="/dashregister"><i class="fas fa-question"></i><span>registration</span></a>
+      <a href="/dashregiter"><i class="fas fa-question"></i><span>registration</span></a>
       <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>trainers</span></a>
       <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
       <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
    </nav>
 
+</div> -->
+<div class="side-bar">
+  <div id="close-btn">
+     <i class="fas fa-times"></i>
+  </div>
+  <div class="profile">
+     <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+     <h3 class="name">{{ request.user }}</h3>
+     <p class="role">Student</p>
+     <a href="/dashprofile" class="btn">View Profile</a>
+  </div>
+  <nav class="navbar">
+     <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+     <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+     <a href="/dashregister"><i class="fas fa-question"></i><span>Registration</span></a>
+     <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+    <a href="/payment_page"><i class="fas fa-headset"></i><span>payment</span></a>
+     <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+     <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+  </nav>
 </div>
+
+<style>
+  .profile {
+     text-align: center;
+     margin-bottom: 20px;
+  }
+  .profile .image {
+     width: 100px;
+     height: 100px;
+     border-radius: 50%;
+     object-fit: cover;
+     display: block;
+     margin: 0 auto;
+  }
+</style>
+
+<script>
+// Load saved profile image from Local Storage on subpages
+document.addEventListener("DOMContentLoaded", () => {
+  const savedImage = localStorage.getItem("profileImage");
+  if (savedImage) {
+     document.getElementById("profile-image").src = savedImage;
+  }
+});
+</script>
+
 
 
 <section>
   <div class="accordion">
     <div class="image-box">
-      <img src="images/profile-8.avif" alt="">
+      <img src="../static/posters/dash2 logo.png" alt="">
     </div>
     <div class="accordion-text">
       <div class="title">FAQ</div>
     <ul class="faq-text">
       <li>
         <div class="question-arrow">
-          <span class="question">What do you mean by HTML & CSS?</span>
+          <span class="question">How do I update my profile information?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nostrum, doloribus.</p>
+        <p> Go to the "Profile" section of the dashboard, click on "Edit Profile," and update your information. Don’t forget to save changes.</p>
         <span class="line"></span>
       </li>
       <li>
         <div class="question-arrow">
-          <span class="question">What do you mean by JavaScript?</span>
+          <span class="question">Can I change my profile picture?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>JavaScript is a text-based programming language used both on the client-side and server-side that allows you to make web pages interactive</p>
+        <p> Yes, in the "Profile" section, there should be an option to upload or change your profile picture. Select a new image and save.</p>
         <span class="line"></span>
       </li>
       <li>
         <div class="question-arrow">
-          <span class="question">From where you learned HTML & CSS?</span>
+          <span class="question">Where can I find my course materials?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non, necessitatibus.</p>
+        <p>Course materials can typically be found under the "Courses" section. Click on the specific course to access lectures, readings, and assignments.</p>
         <span class="line"></span>
       </li>
       <li>
         <div class="question-arrow">
-          <span class="question">From where you learned HTML & CSS?</span>
+          <span class="question"> Is it possible to customize my dashboard layout?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Non, necessitatibus.</p>
+        <p>Many dashboards allow customization. Look for a "Settings" or "Customize" option to rearrange widgets or sections according to your preference.</p>
         <span class="line"></span>
       </li>
 
       <li>
         <div class="question-arrow">
-          <span class="question">Which code editor do you use?</span>
+          <span class="question">How can I access my assignment submissions?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Rerum, labore.</p>
+        <p>Go to the "Assignments" tab, where you can view submitted assignments, their statuses, and any feedback provided by instructors.</p>
         <span class="line"></span>
       </li>
       <li>
         <div class="question-arrow">
-          <span class="question">Software you use for video editing?</span>
+          <span class="question">How do I track my attendance?</span>
           <i class="bx bxs-chevron-down arrow"></i>
         </div>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe, repudiandae!</p>
+        <p> Attendance records are usually available in the "Attendance" section of your dashboard. Check there for your attendance history.</p>
         <span class="line"></span>
       </li>
     </ul>

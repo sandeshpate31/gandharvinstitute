@@ -138,7 +138,7 @@
             </li>
             <li class="nav-item">
               <a class="nav-link " href="movies.html" onMouseOver="this.style.color='rgb(144,118,236)'"
-                onMouseOut="this.style.color='rgb(144,118,236)'">aboutus</a>
+                onMouseOut="this.style.color='rgb(144,118,236)'">Aboutus</a>
             </li>
             <!--<li class="nav-item">
             </li>-->
@@ -149,7 +149,7 @@
                       <a class="nav-link" href="#" onMouseOver="this.style.color='rgb(144,118,236)'" onMouseOut="this.style.color='rgb(144,118,236)'">Course</a>
                       <div class="dropdown-content" style="color:#fff; ">
                           {% for drop in aboutdropdowns %}
-                              <a href=" drop.url ">{{ drop.name }}</a>
+                              <a href="{{drop.url}} ">{{ drop.name }}</a>
                           {% endfor %}
                       </div>
                   </div>
@@ -163,12 +163,12 @@
              
             <li class="nav-item">
               <a class="nav-link" href="kids.html" onMouseOver="this.style.color='rgb(144,118,236)'"
-                onMouseOut="this.style.color='rgb(144,118,236)'">plays</a>
+                onMouseOut="this.style.color='rgb(144,118,236)'">Plays</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="tv.html" onMouseOver="this.style.color='rgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">bookmyshow</a>
-            </li>
+            </li> -->
            
 
             <li class="nav-item">
@@ -180,7 +180,7 @@
               <li>
                 <button  type="button" class="btn btn-light"  id="btn-logo"
                   onclick="logout()" onMouseOver="this.style.color='black'"
-                  onMouseOut="this.style.color='white'">login</button>
+                  onMouseOut="this.style.color='white'">Login</button>
               </li>
             </div>
           </ul>

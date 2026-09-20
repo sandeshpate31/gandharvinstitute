@@ -46,19 +46,27 @@ INSTALLED_APPS = [
     'coursepage',
     'dance',
     'set',
-    'costume',
+  
     'acting',
     'login',
     'singing',
+    'designing',
     'flimmaking',
     'dashboard',
     'admission',
+    'contact',
+    'admissionfrom',
+    'drama',
+    'update',
+    'payment'
    
     
    
     
 ]
 
+
+   
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -158,6 +166,12 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 # Media files (Uploads, Images, etc.)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+
+# settings.py
+RAZORPAY_API_KEY = 'rzp_test_Z2t2CxDto3obxk'  # Your Razorpay API Key
+RAZORPAY_API_SECRET = 'PdIQAOBRyzreSUEE8WXzuHkY'  # Your Razorpay Secret Key
+
 
 
 # Default primary key field type

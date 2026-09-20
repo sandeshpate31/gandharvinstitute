@@ -42,7 +42,7 @@
             <a href="/dashprofile" class="btn">view profile</a>
             <div class="flex-btn">
                <a href="/login" class="option-btn">logout</a>
-               <a href="/dashregister" class="option-btn">register</a>
+               <a href="/dashregiter" class="option-btn">register</a>
             </div>
          </div>
    
@@ -50,7 +50,7 @@
    
    </header>   
    
-   <div class="side-bar">
+   <!-- <div class="side-bar">
    
       <div id="close-btn">
          <i class="fas fa-times"></i>
@@ -66,16 +66,66 @@
       <nav class="navbar">
          <a href="/dash"><i class="fas fa-home"></i><span>dashboard</span></a>
          <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>courses</span></a>
-         <a href="/dashregister"><i class="fas fa-question"></i><span>registration</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>registration</span></a>
          <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>trainers</span></a>
          <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
          <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
       </nav>
    
+   </div> -->
+   <div class="side-bar">
+      <div id="close-btn">
+         <i class="fas fa-times"></i>
+      </div>
+      <div class="profile">
+         <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+         <h3 class="name">{{ request.user }}</h3>
+         <p class="role">Student</p>
+         <a href="/dashprofile" class="btn">View Profile</a>
+      </div>
+      <nav class="navbar">
+         <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+         <a href="/dashregister"><i class="fas fa-question"></i><span>Registration</span></a>
+         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+         <a href="/"><i class="fas fa-headset"></i><span>payment</span></a>
+         <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+         <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
    </div>
    
+   <style>
+      .profile {
+         text-align: center;
+         margin-bottom: 20px;
+      }
+      .profile .image {
+         width: 100px;
+         height: 100px;
+         border-radius: 50%;
+         object-fit: cover;
+         display: block;
+         margin: 0 auto;
+      }
+   </style>
+   
+   <script>
+   // Load saved profile image from Local Storage on subpages
+   document.addEventListener("DOMContentLoaded", () => {
+      const savedImage = localStorage.getItem("profileImage");
+      if (savedImage) {
+         document.getElementById("profile-image").src = savedImage;
+      }
+   });
+   </script>
+   
+   <!-- <div class="validation-message">
+      <h2>Application Submitted Successfully!</h2> 
+      <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+      <a href=""><button type="button" class="back-button" >Back to Form</button></a>
+  </div>
 <section class="form-container">
-
+  
    <form action="" method="post" enctype="multipart/form-data">
       <h3>update profile</h3>
       <p>update name</p>
@@ -93,14 +143,109 @@
       <input type="submit" value="update profile" name="submit" class="btn">
    </form>
 
-</section>
+</section> -->
 
 
+    {% if  sucess_form %}
+        <div class="validation-message" id="validation-message">
+            <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+            <a href=""><button type="button" class="back-button">Back to Form</button></a>
+        </div>
+    {% endif %}
+    
+    <section class="form-container">
+        <form id="profile-update-form" action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <h3>Update Profile</h3>
+            <p>Update Name</p>
+            <input type="text" name="name" value="{{ profile.name }}" placeholder="Shaikh Anas" maxlength="50" class="box">
+            
+            <p>Update Email</p>
+            <input type="email" name="email" value="{{ profile.email }}" placeholder="shaikh@gmail.com" maxlength="50" class="box">
+            
+            <p>Update Your Phone No</p>
+            <input type="text" name="phone_no" value="{{ profile.phone_no }}" placeholder="Enter your phone no" maxlength="20" class="box">
+            
+            <p>Update Your Address</p>
+            <input type="text" name="address" value="{{ profile.address }}" placeholder="Enter your address" maxlength="100" class="box">
+            
+            <p>Update Pic</p>
+            <input type="file" name="profile_pic" accept="image/*" class="box">
+            
+            <input type="submit" value="Update Profile" name="submit" class="btn">
+        </form>
+    </section>
 
+<style>
+   .validation-message {
+    background-color: #dff0d8;
+    border: 1px solid #d6e9c6;
+    color: #3c763d;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    animation: fadeIn 0.5s ease;
+}
 
+.form-container {
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
 
+.box {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
 
-  
+.box:focus {
+    border-color: #66afe9;
+}
+
+.btn {
+    background-color: #5cb85c;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #4cae4c;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+</style>
+<script>
+   document.getElementById('profile-update-form').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevent default form submission
+
+    // You can perform additional validation here if needed
+
+    // Show the validation message
+    document.getElementById('validation-message').style.display = 'block';
+
+    // Optionally, you can reset the form or do additional actions here
+    this.reset();
+});
+
+</script>
+
 
 
 

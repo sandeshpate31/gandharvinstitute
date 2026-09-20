@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>courses</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+   <!--payment java script-->
+
+   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="../static/css/dashstyle.css">
+
+</head>
+<body>
+   <header class="header">
+   
+      <section class="flex">
+   
+         <a class="navbar-brand" href="#"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt="" width="100px"
+            height="200px"></a>
+   
+         <form action="search.html" method="post" class="search-form">
+            <input type="text" name="search_box" required placeholder="search courses..." maxlength="100">
+            <button type="submit" class="fas fa-search"></button>
+         </form>
+   
+         <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="user-btn" class="fas fa-user"></div>
+            <div id="toggle-btn" class="fas fa-sun"></div>
+         </div>
+   
+         <div class="profile">
+            <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
+            <h3 class="name"> {{request.user}}</h3>
+            <p class="role">student</p>
+            <a href="/dashprofile" class="btn" >view profile</a>
+            <div class="flex-btn">
+               <a href="/login" class="option-btn">logout</a>
+               <a href="/dashregiter" class="option-btn">register</a>
+            </div>
+         </div>
+   
+      </section>
+   
+   
+   <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const subpageProfileImage = document.getElementById("subpage-profile");
+    
+        // Load the saved image from localStorage
+        const savedImage = localStorage.getItem("pro");
+        if (savedImage) {
+            subpageProfileImage.src = savedImage;
+        }
+    });
+    </script>
+   </header>  
+   
+   <div class="side-bar">
+      <div id="close-btn">
+         <i class="fas fa-times"></i>
+      </div>
+      <div class="profile">
+         <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+         <h3 class="name">{{ request.user }}</h3>
+         <p class="role">Student</p>
+         <a href="/dashprofile" class="btn">View Profile</a>
+      </div>
+      <nav class="navbar">
+         <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>Registration</span></a>
+         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+         <a href="/"><i class="fas fa-headset"></i><span>payment</span></a>
+         <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+         <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+   </div>
+   
+<!-- <style>
+   /* General Reset */
+
+/* Payment Dashboard Container */
+.payment-dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Payment Card */
+.payment-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    max-width: 400px;
+    padding: 20px 30px;
+    text-align: center;
+}
+
+/* Title */
+.dashboard-title {
+    font-size: 1.8rem;
+    color: #6c63ff;
+    margin-bottom: 20px;
+}
+
+/* Payment Details Section */
+.payment-details {
+    margin: 20px 0;
+    padding: 15px;
+    background: #f9f9f9;
+    border: 2px dashed #d1d1d1;
+    border-radius: 8px;
+}
+
+/* Fees Section */
+.fees-section h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.fees-amount {
+    font-size: 2rem;
+    color: #ff5722;
+    font-weight: bold;
+}
+
+/* Pay Now Button */
+.pay-now-btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1.2rem;
+    color: #fff;
+    background: #6c63ff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+}
+
+.pay-now-btn:hover {
+    background: #a29bfe;
+    box-shadow: 0 7px 20px rgba(108, 99, 255, 0.5);
+    transform: translateY(-3px);
+}
+
+/* Payment Info Section */
+.payment-info {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.payment-info ul {
+    margin-top: 10px;
+    list-style-type: disc;
+    padding-left: 20px;
+}
+
+.payment-info li {
+    margin-bottom: 5px;
+}
+
+</style>
+
+   <section>
+
+    <div class="payment-dashboard">
+        <div class="payment-card">
+            <h2 class="dashboard-title">Student Payment Dashboard</h2>
+            <div class="payment-details">
+                <div class="fees-section">
+                    <h3>Required Fees</h3>
+                    <p class="fees-amount">₹12,000</p>
+                </div>
+                <button class="pay-now-btn">Pay Now</button>
+            </div>
+            <div class="payment-info">
+                <p><strong>Note:</strong> Payments are secured and processed through trusted gateways.</p>
+                <ul>
+                    <li>Once paid, fees are non-refundable.</li>
+                    <li>Contact support for payment issues.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+   </section> -->
+
+   <style>
+      .profile {
+         text-align: center;
+         margin-bottom: 20px;
+      }
+      .profile .image {
+         width: 100px;
+         height: 100px;
+         border-radius: 50%;
+         object-fit: cover;
+         display: block;
+         margin: 0 auto;
+      }
+   </style>
+   
+   <script>
+   // Load saved profile image from Local Storage on subpages
+   document.addEventListener("DOMContentLoaded", () => {
+      const savedImage = localStorage.getItem("profileImage");
+      if (savedImage) {
+         document.getElementById("profile-image").src = savedImage;
+      }
+   });
+   </script>
+
+
+
+   <section>
+      <div class="dashboard-content">
+         <!-- Page Header -->
+         <div class="page-header">
+             <h1>Manage Payment for Gandharva institute</h1>
+             <div class="reminder">
+                 <span>🔔</span>
+                 <p><strong>Reminder:</strong> Gandharva institute total payment details</p>
+             </div>
+         </div>
+
+       
+         <!-- Payment Table -->
+         <table class="payment-table">
+             <!-- <thead>
+                 <tr>
+                     <th>#</th>
+                     <th>Guardian's Name</th>
+                     <th>Student's Name</th>
+                     <th>Course Name</th>
+                     <th>total fees</th>
+                    
+                    
+                     <th>Pending</th>
+                     <th>Status</th>
+                     <th>Action</th>
+                     <th>Print Receipt</th>
+                 </tr>
+             </thead> -->
+             <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Guardian's Name</th>
+                    <th>Student's Name</th>
+                    <th>Course Name</th>
+                    <th>Total Fees</th>
+                    <th>Pending Fees</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                    <th>Print Receipt</th>
+                </tr>
+            </thead>
+             <!-- <tbody> -->
+                 <!-- <tr>
+                     <td>1</td>
+                     <td>William Davis (davis@gmail.com)</td>
+                     <td>Linda Davis</td>
+                     <td>singing course</td>
+                     <td>₹8000</td>
+                     <td>₹0</td>
+                     <td><span class="status complete">Completed</span></td> -->
+                     <!-- <td><span class="status incomplete">Incomplete</span></td> -->
+                     <!-- <td><button class="action-btn">Pay  Now</button></td>
+                     <td><button class="action-btn" onclick="redirectToPayment()">Pay Now</button></td>
+                     <td><button class="receipt-btn">Print</button></td> 
+                 </tr>  -->
+                 <!-- <tr>
+                     <td>2</td>
+                     <td>Philip Carter (philip@gmail.com)</td>
+                     <td>Paul Carter</td>
+                     <td>₹920</td>
+                     <td>₹1,840</td>
+                     <td><span class="status incomplete">Incomplete</span></td>
+                     <td><button class="action-btn">Pay Now</button></td>
+                     <td><button class="receipt-btn">Print</button></td>
+                 </tr> -->
+                 <!-- Add more rows as needed -->
+
+                 {% for payment in payments %}
+                 <tr>
+                     <td>{{ forloop.counter }}</td>
+                     <td>{{ payment.guardian_name }} ({{ payment.guardian_email }})</td>
+                     <td>{{ payment.student_name }}</td>
+                     <td>{{ payment.course_name }}</td>
+                     <td>₹{{ payment.total_fees }}</td>
+                     <td>₹{{ payment.pending_fees }}</td>
+                     <td>
+                        
+                            <span class="status {{ payment.status|lower }}">{{ payment.status }}</span>
+                      
+                     </td>
+                     <td>
+                         {% if payment.status == "Incomplete" %}
+                         <button class="action-btn" onclick="initiatePayment({{ payment.id }})">Pay Now</button>
+
+                         {% endif %}
+                     </td>
+                     <td>
+                        {% if payment.status == "Complete" %}
+                        <button class="receipt-btn" onclick="printReceipt({{ payment.id }})">Print Receipt</button>
+                        {% endif %}
+                    </td>
+                 </tr>
+                 {% endfor %}
+             </tbody>
+             <!-- </tbody>
+         </table> -->
+
+         
+    
+   </section>
+
+   <!-- <script>
+    // Redirect function for "Pay Now" button
+    function redirectToPayment() {
+        // Redirect to the payment page
+        window.location.href = "/create_order";
+    }
+</script>
+
+<script>
+    function initiatePayment(paymentId) {
+        fetch(`/create_order/${paymentId}/`)
+            .then(response => response.json())
+            .then(data => {
+                var options = {
+                    "key": data.rzp_test_Z2t2CxDto3obxk,
+                    "amount": data.amount,
+                    "currency": data.currency,
+                    "order_id": data.razorpay_order_id,
+                    "handler": function (response) {
+                        // Call the success endpoint
+                        fetch("/payment_success/", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(response),
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.status === "success") {
+                                alert("Payment successful!");
+                                location.reload();
+                            } else {
+                                alert("Payment failed!");
+                            }
+                        });
+                    }
+                };
+                var rzp1 = new Razorpay(options);
+                rzp1.open();
+            });
+    }
+</script> -->
+
+<script>
+    // Initiate Razorpay payment process
+    function initiatePayment(paymentId) {
+        fetch(`/create_order/${paymentId}/`)
+            .then(response => response.json())
+            .then(data => {
+                var options = {
+                    "key": data.razorpay_api_key, // This should be dynamic from the backend
+                    "amount": data.amount,
+                    "currency": data.currency,
+                    "order_id": data.razorpay_order_id,
+                    "handler": function (response) {
+                        // Handle payment success
+                        fetch("/payment_success/", {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                            },
+                            body: JSON.stringify(response),
+                        })
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.status === "success") {
+                                alert("Payment successful!");
+                                location.reload();
+                            } else {
+                                alert("Payment sucessfull!");
+                            }
+                        });
+                    }
+                };
+                var rzp1 = new Razorpay(options);
+                rzp1.open();
+            });
+    }
+    
+
+    function printReceipt(paymentId) {
+        window.open(`/generate_receipt/${paymentId}/`, "_blank");
+    }
+    // Print receipt after payment success
+    // function printReceipt(paymentId) {
+    //     window.location.href = `/generate_receipt/${paymentId}/`; // You can create a view for this
+    // }
+    // </script>
+
+<style>
+   /* General Reset */
+
+
+/* Main Dashboard Content */
+.dashboard-content {
+    padding: 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Page Header */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: linear-gradient(145deg, #6c63ff, #5a52d6);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.page-header h1 {
+    font-size: 1.8rem;
+}
+
+.page-header .reminder {
+    display: flex;
+    align-items: center;
+    background-color: #ffd700;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+}
+
+.page-header .reminder span {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.page-header .reminder p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+/* Table Styles */
+.payment-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.payment-table th, .payment-table td {
+    padding: 15px 20px;
+    text-align: left;
+    border: 1px solid #f1f1f1;
+}
+
+.payment-table th {
+    background: linear-gradient(145deg, #6c63ff, #5a52d6);
+    color: #fff;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.payment-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.payment-table tr:hover {
+    background: #eef1f5;
+    transform: scale(1.01);
+    transition: transform 0.3s ease-in-out;
+}
+
+/* Status Styles */
+.status {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.status.complete {
+    color: #28a745;
+    background: #e9f7ea;
+}
+
+.status.incomplete {
+    color: #dc3545;
+    background: #fbe3e3;
+}
+
+/* Buttons */
+.action-btn, .receipt-btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #fff;
+}
+
+.action-btn {
+    background: #6c63ff;
+}
+
+.action-btn:hover {
+    background: #ffd700;
+    transform: scale(1.1);
+}
+
+.receipt-btn {
+    background: #28a745;
+}
+
+.receipt-btn:hover {
+    background: #ffd700;
+    transform: scale(1.1);
+}
+
+/* Fade-In Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+</style>
+<script>
+   // Receipt Button Click Animation
+const receiptButtons = document.querySelectorAll('.receipt-btn');
+receiptButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        alert('Generating Receipt...');
+    });
+});
+
+</script>
+
+   
+   
+
+
+
+  
+<footer class="footer" style="position: fixed;">
+
+   &copy; copyright @ 2022 by <span>mr. web designer</span> | all rights reserved!
+
+</footer>
+
+<!-- custom js file link  -->
+<script src="../static/js/dashscript.js"></script>
+
+   
+</body>
+</html>

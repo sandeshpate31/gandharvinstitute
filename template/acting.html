@@ -148,7 +148,7 @@
             </li>
             <li class="nav-item">
               <a class="nav-link " href="movies.html" onMouseOver="this.style.color='rgb(144,118,236)'"
-                onMouseOut="this.style.color='rgb(144,118,236)'">aboutus</a>
+                onMouseOut="this.style.color='rgb(144,118,236)'">Aboutus</a>
             </li>
             <!--<li class="nav-item">
             </li>-->
@@ -159,7 +159,7 @@
                 <div class="dropdown"
                   style="position: relative; disPlay: inline-block; padding-top: 5px; padding-left: 15px;">
                   <a class="nav-link " href="web-series.html" onMouseOver="this.style.color='rgb(144,118,236)'"
-                    onMouseOut="this.style.color='rgb(144,118,236)'">course</a>
+                    onMouseOut="this.style.color='rgb(144,118,236)'">Course</a>
                   <!--<button class="btn btn-outline-danger dropdown-toggle" type="button" id="dropdownMenuButton" style="font-size:20px;">
                                     Genres
                                 </button>-->
@@ -180,12 +180,12 @@
             </li>
             <li class="nav-item">
               <a class="nav-link" href="kids.html" onMouseOver="this.style.color='rgb(144,118,236)'"
-                onMouseOut="this.style.color='rgb(144,118,236)'">plays</a>
+                onMouseOut="this.style.color='rgb(144,118,236)'">Plays</a>
             </li>
-            <li class="nav-item">
+            <!-- <li class="nav-item">
               <a class="nav-link" href="tv.html" onMouseOver="this.style.color='rgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">bookmyshow</a>
-            </li>
+            </li> -->
 
 
             <li class="nav-item">
@@ -196,7 +196,7 @@
             <div style="position: relative; display: inline-block; padding-top: 5px; padding-left: 15px;">
               <li>
                 <button type="button" class="btn btn-light" id="btn-logo" onclick="logout()"
-                  onMouseOver="this.style.color='black'" onMouseOut="this.style.color='white'">login</button>
+                  onMouseOver="this.style.color='black'" onMouseOut="this.style.color='white'">Login</button>
               </li>
             </div>
           </ul>
@@ -494,21 +494,22 @@
             <div class="cards__inner">
               <div class="cards__card card">
                 <h2 class="card__heading">Basic</h2>
-                <p class="card__price">${{ fee.basic_price }}</p>
+                <p class="card__price">{{ fee.basic_price }}</p>
                 <ul role="list" class="card__bullets flow">
                   <li>{{ fee.text }}</li>
-                  <li>{{fee.text}}</li>
+                  <li>{{fee.text2}}</li>
+                  <li>{{fee.text3}}</li>
                 </ul>
                 <a href="#basic" class="card__cta cta">Get Started</a>
               </div>
 
               <div class="cards__card card">
                 <h2 class="card__heading">advance</h2>
-                <p class="card__price">${{ fee.pro_price }}</p>
+                <p class="card__price">{{ fee.pro_price }}</p>
                 <ul role="list" class="card__bullets flow">
-                  <li>{{ fee.text2 }}</li>
-                  <li>{{ fee.text2 }}</li>
-                  <li>{{ fee.text2 }}</li>
+                  <li>{{ fee.text4 }}</li>
+                  <li>{{ fee.text5 }}</li>
+                  <li>{{ fee.text6 }}</li>
                 </ul>
                 <a href="#pro" class="card__cta cta">Upgrade to Pro</a>
               </div>

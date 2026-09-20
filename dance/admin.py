@@ -33,10 +33,9 @@ class DurationAdmin(admin.ModelAdmin):
     list_filter = ('course',)
 admin.site.register(Duration,DurationAdmin)
 
-
 class FeeAdmin(admin.ModelAdmin):
-    list_display = ('course', 'basic_price', 'pro_price','text','text2')
-    search_fields = ('course__title', 'basic_price', 'pro_price')
+    list_display = ('course', 'basic_price', 'pro_price','text','text2','text3','text4','text5','text6')
+    search_fields = ('course__title', 'basic_price', 'pro_price','text','text2','text3','text4','text5','text6')
     list_filter = ('course',)
 
 admin.site.register(Fee,FeeAdmin)

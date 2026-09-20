@@ -19,7 +19,7 @@
    
       <section class="flex">
    
-         <a class="navbar-brand" href="home.html"><img class="logo" src="posters/Gandharva (1) new.png" alt="" width="100px"
+         <a class="navbar-brand" href="home.html"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt="" width="100px"
             height="200px"></a>
    
          <form action="search.html" method="post" class="search-form">
@@ -35,21 +35,34 @@
          </div>
    
          <div class="profile">
-            <img src="images/pic-1.jpg" class="image" alt="">
+            <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
             <h3 class="name"> {{request.user}}</h3>
             <p class="role">student</p>
-            <a href="/dashprofile" class="btn">view profile</a>
+            <a href="/dashprofile" class="btn" >view profile</a>
             <div class="flex-btn">
                <a href="/login" class="option-btn">logout</a>
-               <a href="/dashregister" class="option-btn">register</a>
+               <a href="/dashregiter" class="option-btn">register</a>
             </div>
          </div>
    
       </section>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const subpageProfileImage = document.getElementById("subpage-profile");
+    
+        // Load the saved image from localStorage
+        const savedImage = localStorage.getItem("pro");
+        if (savedImage) {
+            subpageProfileImage.src = savedImage;
+        }
+    });
+    </script>
    
    </header>   
    
-   <div class="side-bar">
+   <!-- <div class="side-bar">
    
       <div id="close-btn">
          <i class="fas fa-times"></i>
@@ -65,27 +78,74 @@
       <nav class="navbar">
          <a href="/dash"><i class="fas fa-home"></i><span>dashboard</span></a>
          <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>courses</span></a>
-         <a href="/dashregister"><i class="fas fa-question"></i><span>registration</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>registration</span></a>
          <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>trainers</span></a>
          <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
          <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
       </nav>
    
    </div>
+    -->
+
+    <div class="side-bar">
+      <div id="close-btn">
+         <i class="fas fa-times"></i>
+      </div>
+      <div class="profile">
+         <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+         <h3 class="name">{{ request.user }}</h3>
+         <p class="role">Student</p>
+         <a href="/profile" class="btn">View Profile</a>
+      </div>
+      <nav class="navbar">
+         <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>Registration</span></a>
+         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+         <a href="/payment_page"><i class="fas fa-headset"></i><span>payment</span></a>
+         <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+         <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+   </div>
    
-<section class="user-profile">
+   <style>
+      .profile {
+         text-align: center;
+         margin-bottom: 20px;
+      }
+      .profile .image {
+         width: 100px;
+         height: 100px;
+         border-radius: 50%;
+         object-fit: cover;
+         display: block;
+         margin: 0 auto;
+      }
+   </style>
+   
+   <script>
+   // Load saved profile image from Local Storage on subpages
+   document.addEventListener("DOMContentLoaded", () => {
+      const savedImage = localStorage.getItem("profileImage");
+      if (savedImage) {
+         document.getElementById("profile-image").src = savedImage;
+      }
+   });
+   </script>
+   
+<!-- <section class="user-profile">
 
    <h1 class="heading">your profile</h1>
 
    <div class="info">
 
       <div class="user">
-         <img src="images/pic-1.jpg" alt="">
+         <img src="static/posters/Gandharva (1) new.png" alt="">
          <h3> {{request.user}}</h3>
          <p>student</p>
          <a href="/dashupdate" class="inline-btn">update profile</a>
-      </div>
-   
+      </div> -->
+<!--    
       <div class="box-container">
    
          <div class="box">
@@ -93,22 +153,22 @@
                <i class="fas fa-bookmark"></i>
                <div>
                   <span>4</span>
-                  <p>saved playlist</p>
+                  <p>saved Videos</p>
                </div>
-            </div>
+            </div> -->
             <!-- <a href="#" class="inline-btn">view playlists</a> -->
-         </div>
+         <!-- </div>
    
          <div class="box">
             <div class="flex">
                <i class="fas fa-heart"></i>
                <div>
                   <span>33</span>
-                  <p>videos liked</p>
+                  <p>liked videos</p>
                </div>
-            </div>
+            </div> -->
             <!-- <a href="#" class="inline-btn">view liked</a> -->
-         </div>
+         <!-- </div>
    
          <div class="box">
             <div class="flex">
@@ -117,27 +177,1751 @@
                   <span>12</span>
                   <p>videos comments</p>
                </div>
-            </div>
+            </div> -->
             <!-- <a href="#" class="inline-btn">view comments</a> -->
-         </div>
+         <!-- </div>
    
-      </div>
-   </div>
+      </div>-->
+   <!-- </div> 
+
+</section> -->
+<style>
+ 
+.container {
+    width: 100%;
+    margin: auto;
+}
+
+.profile-box {
+    padding: 50px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3), inset 0px 1px 6px rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    margin-bottom: 20px;
+    background: linear-gradient(145deg, #f0f0f0, #ffffff);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.profile-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.4), inset 0px 1px 6px rgba(255, 255, 255, 0.6);
+}
+
+.profile-photo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.profile-photo img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2), inset 0px 2px 6px rgba(255, 255, 255, 0.8);
+    border: 3px solid #4caf50;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-photo img:hover {
+    transform: scale(1.1);
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.4), inset 0px 3px 8px rgba(255, 255, 255, 0.9);
+}
+
+/* .profile-photo:after {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #4caf50, #2196f3);
+    animation: pulse 1.5s infinite ease-in-out;
+} */
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+.details-section {
+    text-align: left;
+    margin-top: 50px;
+}
+
+.details-section h2 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.details-section h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #333;
+    text-transform: uppercase;
+    border-bottom: 2px solid #4caf50;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.details-section p {
+    font-size: 1em;
+    margin: 5px 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* <!-- .container {
+    width: 80%;
+    margin: auto;
+}
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    background-color: #fff;
+} --> */
+
+/* <!-- .profile-photo img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-right: 20px;
+} --> */
+
+.personal-info h2 {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+}
+
+.info-box, .alert-box, .achievement-box, .timeline {
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    background-color: #fff;
+    margin-bottom: 20px;
+}
+
+.info-box h3, .alert-box h4, .achievement-box h4, .timeline h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.alerts-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.alert-box {
+    width: 30%;
+    text-align: center;
+}
+
+.achievements-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.achievement-box {
+    width: 30%;
+    text-align: center;
+}
+
+.timeline {
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffffff, #e0e0e0);
+}
+
+</style>
+<style>
+    /* Assignment Box Styling */
+.assignment-box {
+    position: relative;
+    padding: 20px;
+    box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.3), inset 0px 1px 6px rgba(255, 255, 255, 0.6);
+    border-radius: 20px;
+    background: linear-gradient(145deg, #f0f0f0, #ffffff);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.assignment-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0px 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Progress Section */
+.progress-section {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar .progress {
+    height: 100%;
+    background: linear-gradient(45deg, #4caf50, #2196f3);
+    animation: progress-animation 2s ease-out;
+}
+
+@keyframes progress-animation {
+    from {
+        width: 0;
+    }
+    to {
+        width: 70%; /* Set dynamically */
+    }
+}
+
+/* Upcoming Section */
+.upcoming-section ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.upcoming-section ul li {
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #e3e3e3, #ffffff);
+    box-shadow: 0px 6px 10px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: fadeInUp 0.6s ease-in-out;
+}
+
+.upcoming-section ul li:hover {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+    transform: translateY(-5px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+<!-- <script>
+    // Optional JavaScript to dynamically set progress and list assignments
+document.addEventListener("DOMContentLoaded", function () {
+    const progress = document.querySelector(".progress");
+    const assignments = [
+        "Final Ballet Performance - Deadline: 25th Nov",
+        "Research Paper on Dance Styles - Deadline: 1st Dec",
+        "Group Choreography Project - Deadline: 10th Dec",
+    ];
+
+    // Update progress (example: fetching from backend)
+    progress.style.width = "70%";
+
+    // Populate upcoming assignments dynamically
+    const upcomingAssignments = document.querySelector(".upcoming-assignments");
+    assignments.forEach((assignment) => {
+        const li = document.createElement("li");
+        li.textContent = assignment;
+        upcomingAssignments.appendChild(li);
+    });
+});
+
+</script> -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/get-assignments/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.ongoing_assignment) {
+                    document.querySelector(".progress").style.width = data.ongoing_assignment.progress + "%";
+                    document.querySelector(".progress-section p").textContent =
+                        "Progress: " + data.ongoing_assignment.progress + "%";
+                }
+                
+                const upcomingAssignments = document.querySelector(".upcoming-assignments");
+                upcomingAssignments.innerHTML = ""; // Clear existing assignments
+                data.upcoming_assignments.forEach(assignment => {
+                    const li = document.createElement("li");
+                    li.textContent = `${assignment.title} - Deadline: ${assignment.deadline}`;
+                    upcomingAssignments.appendChild(li);
+                });
+            });
+    });
+    </script>
+    
+<script>
+   // This script uses Chart.js for attendance chart
+document.addEventListener("DOMContentLoaded", function () {
+    const ctx = document.getElementById('attendanceChart').getContext('2d');
+    const attendanceChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Present', 'Absent'],
+            datasets: [{
+                data: [75, 25], // Example data for attendance percentage
+                backgroundColor: ['#4caf50', '#f44336'],
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+            }
+        }
+    });
+});
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<section>
+
+   
+        
+       
+
+
+     <!-- <div class="container">
+        <div class="profile-box"> -->
+            <!-- Background with Box Shadow -->
+            <!-- <div class="profile-box-background">
+                <div class="profile-photo-container">
+                    <div class="profile-photo">
+                        <img src="../static/posters/atbp1.jpg" alt="Profile Photo" id="pro">
+                    </div>
+                </div>
+            </div> -->
+    
+            <!-- Upload Button -->
+            <!-- <div class="upload-button-container">
+                <input type="file" id="upload-input" accept="image/*" style="display: none;">
+                <button class="upload-button" onclick="document.getElementById('upload-input').click()">Upload Image</button>
+            </div> -->
+    
+            <!-- Details Section -->
+            <!-- <div class="details-section">
+                <h2>{{request.user}}</h2> -->
+    
+                <!-- Personal, Academic, Parent, and Address Details -->
+                <!-- <h3>Personal Details</h3>
+                <p>Email: kate.s@gmail.com</p>
+                <p>Enrollment No: 123456789</p>
+                <p>Date of Birth: Jan 1, 2000</p>
+                <p>Gender: Female</p>
+    
+                <h3>Academic Details</h3>
+                <p>Course: Ballet Intro</p>
+                <p>Batch/Section: A</p>
+                <p>Enrollment Date: 01/01/2024</p>
+                <p>Course Duration: Jan 2024 - Dec 2024</p>
+    
+                <h3>Parent/Guardian Details</h3>
+                <p>Father's Name: John Spade</p>
+                <p>Mother's Name: Jane Spade</p>
+                <p>Guardian's Contact: 123-456-7890</p>
+                <p>Guardian's Occupation: Engineer</p>
+    
+                <h3>Address Details</h3>
+                <p>Permanent Address: 123 Main St, City, Country</p>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- <div class="details-section animated-3d-box">
+        <h2 class="student-name">{{ request.user }}</h2> -->
+
+        <!-- Personal, Academic, Parent, and Address Details -->
+        <!-- <h3>Personal Details</h3>
+        <p>Email: kate.s@gmail.com</p>
+        <p>Enrollment No: 123456789</p>
+        <p>Date of Birth: Jan 1, 2000</p>
+        <p>Gender: Female</p>
+
+        <h3>Academic Details</h3>
+        <p>Course: Ballet Intro</p>
+        <p>Batch/Section: A</p>
+        <p>Enrollment Date: 01/01/2024</p>
+        <p>Course Duration: Jan 2024 - Dec 2024</p>
+
+        <h3>Parent/Guardian Details</h3>
+        <p>Father's Name: John Spade</p>
+        <p>Mother's Name: Jane Spade</p>
+        <p>Guardian's Contact: 123-456-7890</p>
+        <p>Guardian's Occupation: Engineer</p>
+
+        <h3>Address Details</h3>
+        <p>Permanent Address: 123 Main St, City, Country</p>
+    </div>
+</div>
+</div> -->
+    
+     <!-- <div class="container">
+        <div class="profile-box"> -->
+            <!-- Background with Box Shadow-->
+            <!-- <div class="profile-box-background">
+                <div class="profile-photo-container">
+                    <div class="profile-photo">
+                        <img src="../static/posters/atbp1.jpg" alt="Profile Photo" id="profile-image">
+                    </div>
+                </div>
+            </div> -->
+     
+            <!--Details Section -->
+            <!-- <div class="details-section">
+                <h2>{{request.user}}</h2> -->
+    
+                <!-- Personal, Academic, Parent, and Address Details -->
+                <!-- <h3>Personal Details</h3>
+                <p>Email: kate.s@gmail.com</p>
+                <p>Enrollment No: 123456789</p>
+                <p>Date of Birth: Jan 1, 2000</p>
+                <p>Gender: Female</p>
+    
+                <h3>Academic Details</h3>
+                <p>Course: Ballet Intro</p>
+                <p>Batch/Section: A</p>
+                <p>Enrollment Date: 01/01/2024</p>
+                <p>Course Duration: Jan 2024 - Dec 2024</p>
+    
+                <h3>Parent/Guardian Details</h3>
+                <p>Father's Name: John Spade</p>
+                <p>Mother's Name: Jane Spade</p>
+                <p>Guardian's Contact: 123-456-7890</p>
+                <p>Guardian's Occupation: Engineer</p>
+    
+                <h3>Address Details</h3>
+                <p>Permanent Address: 123 Main St, City, Country</p>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- <style>
+ 
+ .upload-button-container {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.upload-button {
+    background: linear-gradient(45deg, #4a90e2, #34d1bf);
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.upload-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.profile-box {
+    /* background: url('../static/posters/atbp1.jpg') no-repeat center center / cover; */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transform: rotateX(10deg) rotateY(5deg);
+    transition: transform 0.3s ease-in-out;
+}
+
+.profile-box:hover {
+    transform: rotateX(0deg) rotateY(0deg);
+}
+
+.profile-box-background {
+    position: relative;
+    background-image: url('../static/img/back2.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.profile-photo-container {
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo:hover {
+    transform: scale(1.1);
+}
+
+.details-section {
+    margin-top: 70px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    margin-bottom: 20px;
+    text-transform: capitalize;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #4a90e2;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* Add animation to the details */
+.details-section p {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.details-section p:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+.details-section p:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style> -->
+    <div class="container">
+        <div class="profile-box">
+            <!-- Background with Box Shadow -->
+            <div class="profile-box-background">
+                <div class="profile-photo-container">
+                    <div class="profile-photo">
+                        <img src="../static/posters/atbp1.jpg" alt="Profile Photo" id="pro">
+                    </div>
+                </div>
+            </div>
+    
+            <!-- Upload Button -->
+            <div class="upload-button-container">
+                <input type="file" id="upload-input" accept="image/*" style="display: none;">
+                <button class="upload-button" onclick="document.getElementById('upload-input').click()">Upload Image</button>
+            </div>
+    
+         <!-- Details Section -->
+         <div class="details-section animated-3d-box">
+            <h2 class="student-name">{{ request.user }}</h2>
+
+            <!-- Personal, Academic, Parent, and Address Details -->
+            <h3 class="details-heading">Personal Details</h3>
+            <p><span>student's name:</span> {{request.user}}</p>
+            <p><span>Email:</span> Sandeshpate547@gmail.com</p>
+            <p><span>Enrollment No:</span> 2100442</p>
+            <p><span>Date of Birth:</span> Jan 1, 2000</p>
+            <p><span>Gender:</span> male</p>
+
+            <h3 class="details-heading">Academic Details</h3>
+            <p><span>Course:</span> acting course</p>
+            <p><span>Batch/Section:</span> A</p>
+            <p><span>Enrollment Date:</span> 01/01/2024</p>
+            <p><span>Course Duration:</span> Jan 2024 - Dec 2024</p>
+
+            <h3 class="details-heading">Parent/Guardian Details</h3>
+            <p><span>Father's Name:</span> suresh pate</p>
+            <p><span>Mother's Name:</span> suvarna pate</p>
+            <p><span>Guardian's Contact:</span> 123-456-7890</p>
+            <p><span>Guardian's Occupation:</span> Engineer</p>
+
+            <h3 class="details-heading">Address Details</h3>
+            <p><span>Permanent Address:</span> 123 Main St, City, Country</p>
+        </div>
+    </div>
+</div>
+    <style>
+    /* General Styles */
+    .container {
+        width: 100%;
+        max-width: 1000px;
+        margin: auto;
+        padding: 20px;
+    }
+    
+    .profile-box {
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transform: rotateX(10deg) rotateY(5deg);
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .profile-box:hover {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    
+    .profile-box-background {
+        position: relative;
+        background-image: url('../static/posters/dash\ vp.jpg');
+        background-size: cover;
+        background-position: center;
+        height: 300px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+    
+    .profile-photo-container {
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 5px solid #fff;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        overflow: hidden;
+        transition: transform 0.3s ease-in-out;
+    }
+    
+    .profile-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .upload-button-container {
+        text-align: center;
+        margin-top: 40px;
+    }
+    
+    .upload-button {
+        background: linear-gradient(45deg, #4a90e2, #34d1bf);
+        color: #fff;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .upload-button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    
+/* Student Name */
+.student-name {
+    font-size: 36px;
+    font-weight: bold;
+    color: #4a90e2;
+    text-align: center;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Details Section */
+.details-section {
+    margin-top: 70px;
+    padding: 20px;
+    background: linear-gradient(145deg, #ffffff, #f1f1f1);
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.8);
+    transform: translateZ(10px);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.details-section:hover {
+    transform: translateZ(20px);
+    box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.4), -8px -8px 20px rgba(255, 255, 255, 1);
+}
+
+/* Details Heading */
+.details-heading {
+    font-size: 28px;
+    color: #4a90e2;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    border-bottom: 2px solid #4a90e2;
+    padding-bottom: 5px;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* Paragraph Details */
+.details-section p {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 12px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    font-family: 'Lato', sans-serif;
+}
+
+.details-section p span {
+    color: #4a90e2;
+    font-weight: bold;
+}
+    </style>
+    
+     <script>
+        document.addEventListener("DOMContentLoaded", function () {
+    const uploadInput = document.getElementById("upload-input");
+    const profileImage = document.getElementById("pro");
+
+    // Load saved image from localStorage on page load
+    const savedImage = localStorage.getItem("pro");
+    if (savedImage) {
+        profileImage.src = savedImage;
+    }
+
+    // Handle file upload
+    uploadInput.addEventListener("change", function () {
+        const file = uploadInput.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                profileImage.src = e.target.result;
+                localStorage.setItem("pro", e.target.result); // Save image in localStorage
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+});
+
+     </script>
+
+<!--events css-->
+<style>
+   
+
+
+
+.alert-box:hover {
+    transform: rotateX(-5deg);
+}
+
+.alert-box h4 {
+    font-size: 1.8rem;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.event-card {
+    display: flex;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+    margin: 15px 0;
+    overflow: hidden;
+    animation: slideUp 0.5s ease-in-out;
+}
+
+.event-date {
+    background: #ff6b6b;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 4px solid #ffa69e;
+}
+
+.event-date h3 {
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.event-date p {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.event-details {
+    padding: 20px;
+    flex: 1;
+}
+
+.event-details h5 {
+    font-size: 1.5rem;
+    color: #444;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.event-details p {
+    font-size: 1rem;
+    margin: 5px 0;
+    color: #555;
+}
+
+.learn-more {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #5cb85c;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.learn-more:hover {
+    background: #4cae4c;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+<!--events javascript-->
+<!-- <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const events = [
+        {
+            date: "10 Dec",
+            title: "Dance Workshop",
+            description: "Learn contemporary dance with renowned choreographers.",
+            time: "4:00 PM - 6:00 PM",
+            location: "Studio 5A"
+        },
+        {
+            date: "15 Dec",
+            title: "Annual Gala Night",
+            description: "An evening of mesmerizing performances and awards.",
+            time: "7:00 PM - 10:00 PM",
+            location: "Auditorium"
+        }
+    ];
+
+    const alertBox = document.querySelector(".alert-box");
+    events.forEach(event => {
+        const eventCard = document.createElement("div");
+        eventCard.classList.add("event-card");
+        eventCard.innerHTML = `
+            <div class="event-date">
+                <h3>${event.date.split(" ")[0]}</h3>
+                <p>${event.date.split(" ")[1]}</p>
+            </div>
+            <div class="event-details">
+                <h5>${event.title}</h5>
+                <p>${event.description}</p>
+                <p><strong>Time:</strong> ${event.time}</p>
+                <p><strong>Location:</strong> ${event.location}</p>
+                <button class="learn-more">Learn More</button>
+            </div>
+        `;
+        alertBox.appendChild(eventCard);
+    });
+});
+
+</script> -->
+
+        <!-- Alerts -->
+        <!-- <div class="alerts-section"> -->
+            <!-- <div class="alerts-section"> -->
+                <!-- Assignment Deadlines -->
+                <!-- <div class="alert-box assignment-box">
+                    <h4>📋 Assignment Deadlines</h4>
+                    <div class="progress-section">
+                        <h5>Ongoing Assignment</h5>
+                        <p>Assignment Title: Introduction to Ballet</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 70%;"></div>
+                        </div>
+                        <p>Progress: 70%</p>
+                    </div>
+                    <div class="upcoming-section">
+                        <h5>Upcoming Assignments</h5>
+                        <ul class="upcoming-assignments">
+                            <li>Final Ballet Performance - Deadline: 25th Nov</li>
+                            <li>Research Paper on Dance Styles - Deadline: 1st Dec</li>
+                            <li>Group Choreography Project - Deadline: 10th Dec</li>
+                        </ul>
+                    </div>
+                </div>
+             -->
+
+             <!-- alerts.html -->
+<div class="alerts-section">
+    <!-- Assignment Deadlines -->
+    <div class="alert-box assignment-box">
+        <h4>📋 Assignment Deadlines</h4>
+        
+        <!-- Ongoing Assignment -->
+        {% if ongoing_assignment %}
+        <div class="progress-section">
+            <h5>Ongoing Assignment</h5>
+            <p>Assignment Title: {{ ongoing_assignment.title }}</p>
+            <div class="progress-bar">
+                <div class="progress" style="width: {{ ongoing_assignment.progress }}%;"></div>
+            </div>
+            <p>Progress: {{ ongoing_assignment.progress }}%</p>
+        </div>
+        {% else %}
+        <p>No ongoing assignments currently.</p>
+        {% endif %}
+        
+        <!-- Upcoming Assignments -->
+        <div class="upcoming-section">
+            <h5>Upcoming Assignments</h5>
+            {% if upcoming_assignments %}
+            <ul class="upcoming-assignments">
+                {% for assignment in upcoming_assignments %}
+                <li>{{ assignment.title }} - Deadline: {{ assignment.deadline }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No upcoming assignments currently.</p>
+            {% endif %}
+        </div>
+    </div>
+
+
+            
+            <!-- <div class="alert-box">
+                <h4>Assignment Deadlines</h4>
+                <p>Upcoming deadline on 25th Nov</p>
+            </div> -->
+            <!-- <div class="alert-box">
+                <h4>Upcoming Events</h4>
+                <p>Exams starting from 10th Dec</p>
+            </div> -->
+
+
+            <!-- <div class="alert-box upcoming-events">
+                <h4>📅 Upcoming Events</h4>
+                <div class="event-card">
+                    <div class="event-date">
+                        <h3>10</h3>
+                        <p>Dec</p>
+                    </div>
+                    <div class="event-details">
+                        <h5>Dance Workshop</h5>
+                        <p>Learn contemporary dance with renowned choreographers.</p>
+                        <p><strong>Time:</strong> 4:00 PM - 6:00 PM</p>
+                        <p><strong>Location:</strong> Studio 5A</p>
+                        <button class="learn-more">Learn More</button>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">
+                        <h3>15</h3>
+                        <p>Dec</p>
+                    </div>
+                    <div class="event-details">
+                        <h5>Annual Gala Night</h5>
+                        <p>An evening of mesmerizing performances and awards.</p>
+                        <p><strong>Time:</strong> 7:00 PM - 10:00 PM</p>
+                        <p><strong>Location:</strong> Auditorium</p>
+                        <button class="learn-more">Learn More</button>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- templates/upcoming_events.html -->
+<div class="alert-box upcoming-events">
+    <h4>📅 Upcoming Events</h4>
+    {% for event in events %}
+    <div class="event-card">
+        <div class="event-date">
+            <h3>{{ event.date|date:"d" }}</h3>
+            <p>{{ event.date|date:"b" }}</p>
+        </div>
+        <div class="event-details">
+            <h5>{{ event.title }}</h5>
+            <p>{{ event.description }}</p>
+            <p><strong>Time:</strong> {{ event.time }}</p>
+            <p><strong>Location:</strong> {{ event.location }}</p>
+            <button class="learn-more">Learn More</button>
+        </div>
+    </div>
+    {% empty %}
+    <p>No upcoming events.</p>
+    {% endfor %}
+</div>
+
+         
+            <div class="alert-box">
+                <h4>Attendance Overview</h4>
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Achievements and Participation -->
+        <div class="achievements-section">
+            <!-- <div class="achievement-box"> -->
+
+              <!-- your_template.html -->
+<div class="achievement-box">
+    <div class="award-section">
+        <h2 class="award-title">🏆 Awards & Achievements</h2>
+        {% for achievement in achievements %}
+        <div class="award-box">
+            <span class="award-icon">{{ achievement.icon }}</span>
+            <div class="award-text">{{ achievement.title }}</div>
+            <p>{{ achievement.description }}</p>  <!-- Display additional details -->
+        </div>
+        {% empty %}
+        <p>No achievements yet!</p>  <!-- Fallback message if no achievements exist -->
+        {% endfor %}
+    </div>
+</div>
+
+
+                
+                <!-- <div class="award-section">
+                    <h2 class="award-title">🏆 Awards & Achievements</h2> -->
+                    <!-- Individual Award Entries                   -->
+                      <!-- <div class="award-box"> -->
+                        <!-- <span class="award-icon">🏅</span>
+                        <div class="award-text">Gold Medal in Sports Competition</div>
+                    </div>
+                    <div class="award-box">
+                        <span class="award-icon">🎭</span>
+                        <div class="award-text">Best Actor in Annual Drama Festival</div>
+                    </div>
+                    <div class="award-box">
+                        <span class="award-icon">🎤</span>
+                        <div class="award-text">Winner of Singing Contest</div>
+                    </div>
+                    <div class="award-box">
+                        <span class="award-icon">📚</span>
+                        <div class="award-text">Top Performer in Academic Excellence</div>
+                    </div>
+                    <div class="award-box">
+                        <span class="award-icon">📚</span>
+                        <div class="award-text">Top Performer in Academic Excellence</div>
+                    </div>
+                </div> -->
+                
+                <!-- <h4>🏆 Awards & Medals</h4>
+                <p>3 Gold Medals in Sports</p> -->
+         
+            <!-- <div class="achievement-box"> -->
+                <!-- <h4>🎭 Extracurricular Activities</h4>
+                <p>Participated in Drama & Dance</p> -->
+           
+            <!-- <div class="activities-section">
+                <div class="award-section">
+                <h4 >🎭 Extracurricular Activities</h4>
+                <div class="activity-card">
+                    <img src="trainer1.jpg" alt="Trainer Photo">
+                    <div class="activity-info">
+                        <h4>Singing</h4>
+                        <p>Conducted by Trainer Name</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <img src="trainer2.jpg" alt="Trainer Photo">
+                    <div class="activity-info">
+                        <h4>Acting</h4>
+                        <p>Conducted by Trainer Name</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <img src="trainer3.jpg" alt="Trainer Photo">
+                    <div class="activity-info">
+                        <h4>Dancing</h4>
+                        <p>Conducted by Trainer Name</p>
+                    </div>
+                </div>
+                <div class="activity-card">
+                    <img src="../static/posters/6d set.jpg" alt="Trainer Photo">
+                    <div class="activity-info">
+                        <h4>Theatre</h4>
+                        <p>Conducted by Trainer Name</p>
+                    </div>
+                </div>
+            </div>
+            </div>
+            </div> -->
+
+          <!-- your_template.html -->
+<div class="achievement-box">
+    <div class="activities-section">
+        <div class="award-section">
+            <h4>🎭 Extracurricular Activities</h4>
+            {% for activity in activities %}
+            <div class="activity-card">
+                <img src="{{ activity.image.url }}" alt="Trainer Photo">  <!-- Dynamic Image -->
+                <div class="activity-info">
+                    <h4>{{ activity.title }}</h4>  <!-- Dynamic Title -->
+                    <p>Conducted by {{ activity.trainer_name }}</p>  <!-- Dynamic Trainer Name -->
+                </div>
+            </div>
+            {% empty %}
+            <p>No activities available at the moment.</p>  <!-- Fallback message if no activities exist -->
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+
+            <!-- <div class="achievement-box">
+                <h4>📚 Workshops and Seminars</h4>
+                <p>Attended 5 Workshops</p>
+            </div> -->
+            <!-- <div class="achievement-box">
+                <div class="award-section">
+            <div class="workshops-section">
+                <h4>📚 Workshops and Seminars</h4>
+                <div class="workshop-card">
+                    <img src="../static/posters/abt-41-1.1.jpg" alt="Vikram Ghogle">
+                    <div class="workshop-info">
+                        <h4>Singing Workshop</h4>
+                        <p>Conducted by Vikram Ghogle</p>
+                    </div>
+                </div>
+                <div class="workshop-card">
+                    <img src="trainer-theatre.jpg" alt="Ananya Kapoor">
+                    <div class="workshop-info">
+                        <h4>Theatre Seminar</h4>
+                        <p>Conducted by Ananya Kapoor</p>
+                    </div>
+                </div>
+                <div class="workshop-card">
+                    <img src="trainer-acting.jpg" alt="Rahul Desai">
+                    <div class="workshop-info">
+                        <h4>Acting Workshop</h4>
+                        <p>Conducted by Rahul Desai</p>
+                    </div>
+                </div> -->
+
+                <!-- your_template.html -->
+<div class="achievement-box">
+    <div class="award-section">
+        <div class="workshops-section">
+            <h4>📚 Workshops and Seminars</h4>
+            {% for workshop in workshops %}
+            <div class="workshop-card">
+                <img src="{{ workshop.image.url }}" alt="{{ workshop.trainer_name }}">
+                <div class="workshop-info">
+                    <h4>{{ workshop.title }}</h4>  <!-- Dynamic Title -->
+                    <p>Conducted by {{ workshop.trainer_name }}</p>  <!-- Dynamic Trainer Name -->
+                </div>
+            </div>
+            {% empty %}
+            <p>No workshops available at the moment.</p>  <!-- Fallback message if no workshops -->
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+                <!-- <div class="workshop-card">
+                    <img src="trainer-dancing.jpg" alt="Priya Mehta">
+                    <div class="workshop-info">
+                        <h4>Dancing Seminar</h4>
+                        <p>Conducted by Priya Mehta</p>
+                    </div> -->
+                </div>
+                </div>
+            </div>
+            </div>
+            
+        </div>
+
+        <!-- Timeline -->
+
+        
+        <!-- <div class="timeline">
+            <h3>📅 Student Activity Timeline</h3>
+            <div class="timeline-item">
+                <div class="timeline-date">01 Jan 2024</div>
+                <div class="timeline-content">
+                    <h4>Course Enrollment</h4>
+                    <p>Enrolled in the "Advanced Acting Course".</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">15 Jan 2024</div>
+                <div class="timeline-content">
+                    <h4>First Assignment Submitted</h4>
+                    <p>Submitted "Character Development Techniques".</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">01 Feb 2024</div>
+                <div class="timeline-content">
+                    <h4>Midterm Exams</h4>
+                    <p>Appeared for acting theory and practical exams.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">10 Feb 2024</div>
+                <div class="timeline-content">
+                    <h4>Workshop Attended</h4>
+                    <p>Attended a theatre workshop conducted by Ananya Kapoor.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">25 Feb 2024</div>
+                <div class="timeline-content">
+                    <h4>Drama Performance</h4>
+                    <p>Performed "Hamlet" at the annual event.</p>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- your_template.html -->
+<div class="timeline">
+    <h3>📅 Student Activity Timeline</h3>
+
+    {% for activity in act %}
+    <div class="timeline-item">
+        <div class="timeline-date">{{ activity.date|date:"d M Y" }}</div>  <!-- Display the date -->
+        <div class="timeline-content">
+            <h4>{{ activity.title }}</h4>  <!-- Dynamic title -->
+            <p>{{ activity.description }}</p>  <!-- Dynamic description -->
+        </div>
+    </div>
+    {% empty %}
+    <p>No activities recorded yet.</p>  <!-- Fallback message if no activities -->
+    {% endfor %}
+</div>
+
+        
+      
+        
+        
+        
+        
+        <!-- <div class="timeline">
+            <h3>Activity Timeline</h3>
+            <p>Assignments submitted, exams taken, etc.</p>
+        </div> -->
+    </div>
 
 </section>
 
 
+<!--css for timeline-->
+<style>
+ 
+    
+    /* .timeline {
+        max-width: 900px;
+        padding: 20px;
+        background: linear-gradient(145deg, #ffffff, #d9e0e7);
+        border-radius: 15px;
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.7);
+        animation: fadeIn 1.5s ease-in-out;
+        transform: scale(1);
+        transition: transform 0.3s ease-in-out;
+    } */
+    
+    .timeline:hover {
+        transform: scale(1.02);
+    }
+    
+    .timeline h3 {
+        font-size: 2.5rem;
+        color: #1e88e5;
+        text-align: center;
+        margin-bottom: 30px;
+        /* text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), 0 0 10px #1e88e5;
+        animation: glowText 2s infinite; */
+    }
+    
+    .timeline-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 20px;
+        position: relative;
+    }
+    
+    .timeline-date {
+        background: #1e88e5;
+        color: #ffffff;
+        font-size: 1rem;
+        padding: 5px 15px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        margin-bottom: 10px;
+        animation: slideInDate 1s ease-in-out;
+    }
+    
+    .timeline-content {
+        background: #ffffff;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        transform: translateY(50px);
+        opacity: 0;
+        animation: slideInContent 1s ease-in-out forwards;
+    }
+    
+    .timeline-content h4 {
+        font-size: 1.5rem;
+        color: #1e88e5;
+        margin-bottom: 5px;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+    
+    .timeline-content p {
+        font-size: 1rem;
+        color: #555;
+        margin: 0;
+    }
+    
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes glowText {
+        0%, 100% {
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), 0 0 10px #1e88e5, 0 0 20px #1e88e5;
+        }
+        50% {
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), 0 0 20px #1e88e5, 0 0 30px #1e88e5;
+        }
+    }
+    
+    @keyframes slideInDate {
+        from {
+            transform: translateY(-30px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    
+    @keyframes slideInContent {
+        from {
+            transform: translateY(50px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    </style>
+<!--js for timline-->
+<script>
+    document.querySelectorAll('.timeline-content').forEach((content, index) => {
+        setTimeout(() => {
+            content.style.opacity = 1;
+            content.style.transform = 'translateY(0)';
+        }, index * 400); // Add delay for staggered animation
+    });
+</script>
+<!--css for awrd section-->
+<style>
+    .award-section {
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #ffffff, #e0e0e0);
+        width: 90%;
+        animation: slideIn 1s ease-in-out;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .award-section:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .award-title {
+        text-align: center;
+        font-size: 2rem;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .award-box {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 10px 0;
+        padding: 15px;
+        background: linear-gradient(145deg, #f0f0f0, #d9d9d9);
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1), inset 0px 2px 4px rgba(255, 255, 255, 0.6);
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .award-box:hover {
+        transform: translateX(10px);
+        box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2), inset 0px 3px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .award-icon {
+        font-size: 2rem;
+        margin-right: 20px;
+        animation: rotateEmoji 2s infinite linear;
+    }
+
+    @keyframes rotateEmoji {
+        0%, 100% {
+            transform: rotate(0deg);
+        }
+        50% {
+            transform: rotate(20deg);
+        }
+    }
+
+    .award-text {
+        font-size: 1.2rem;
+        color: #555;
+    }
+
+    @keyframes slideIn {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
 
 
+<style>
+    .award-section {
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.2);
+        border-radius: 15px;
+        background: linear-gradient(145deg, #ffffff, #e0e0e0);
+        width: 90%;
+        animation: slideIn 1s ease-in-out;
+        transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    .award-section:hover {
+        transform: scale(1.05);
+        box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .award-title {
+        text-align: center;
+        font-size: 2rem;
+        color: #333;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .award-box {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin: 10px 0;
+        padding: 15px;
+        background: linear-gradient(145deg, #f0f0f0, #d9d9d9);
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1), inset 0px 2px 4px rgba(255, 255, 255, 0.6);
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .award-box:hover {
+        transform: translateX(10px);
+        box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.2), inset 0px 3px 6px rgba(255, 255, 255, 0.8);
+    }
+
+    .award-icon {
+        font-size: 2rem;
+        margin-right: 20px;
+        animation: rotateEmoji 2s infinite linear;
+    }
+
+    @keyframes rotateEmoji {
+        0%, 100% {
+            transform: rotate(0deg);
+        }
+        50% {
+            transform: rotate(20deg);
+        }
+    }
+
+    .award-text {
+        font-size: 1.2rem;
+        color: #555;
+    }
+
+    @keyframes slideIn {
+        0% {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+<!--for extracurrcum css-->
+<style>
+    .activities-section {
+    text-align: center;
+    margin: 50px 0;
+}
+
+.activities-section h3 {
+    font-size: 2rem;
+    color: #4CAF50;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.activity-card {
+    background: linear-gradient(145deg, #ffffff, #e6e6e6);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 400px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.3), -5px -5px 20px rgba(255, 255, 255, 0.8);
+}
+
+.activity-card img {
+    border-radius: 50%;
+    width: 70px;
+    height: 70px;
+    margin-right: 15px;
+    object-fit: cover;
+}
+
+.activity-info h4 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 0;
+}
+
+.activity-info p {
+    font-size: 1rem;
+    color: #555;
+    margin: 5px 0 0;
+}
+
+</style>
+<!--for extra currikucrram actives for js-->
+
+<script>
+document.querySelectorAll('.activity-card').forEach(card => {
+    card.addEventListener('click', () => {
+        card.style.transform = 'scale(1.1)';
+        setTimeout(() => {
+            card.style.transform = 'scale(1)';
+        }, 300);
+    });
+});
+
+</script>
+
+<!--workshop css -->
+<style>
+    .workshops-section {
+    text-align: center;
+    margin: 50px auto;
+    width: 90%;
+    max-width: 1200px;
+}
+
+.workshops-section h3 {
+    font-size: 2.5rem;
+    color: #FF5722;
+    margin-bottom: 40px;
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+    animation: text-glow 1.5s ease-in-out infinite;
+}
+
+.workshop-card {
+    background: linear-gradient(145deg, #ffffff, #e3e3e3);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px;
+    margin: 20px auto;
+    width: 100%;
+    max-width: 600px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.workshop-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4), -5px -5px 25px rgba(255, 255, 255, 0.8);
+}
+
+.workshop-card img {
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    margin-right: 20px;
+    border: 2px solid #FF5722;
+}
+
+.workshop-info h4 {
+    font-size: 1.8rem;
+    color: #333;
+    margin: 0;
+}
+
+.workshop-info p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 5px;
+}
+
+@keyframes text-glow {
+    0%, 100% {
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4), 0 0 10px #FF5722, 0 0 20px #FF5722;
+    }
+    50% {
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4), 0 0 20px #FF5722, 0 0 30px #FF5722;
+    }
+}
+.active-glow {
+    box-shadow: 0 0 15px #FF5722, 0 0 30px #FF5722;
+    transform: scale(1.05);
+}
+</style>
+<!-- javascript for workshop-->
+<script>
+document.querySelectorAll('.workshop-card').forEach(card => {
+    card.addEventListener('click', () => {
+        card.classList.add('active-glow');
+        setTimeout(() => {
+            card.classList.remove('active-glow');
+        }, 500);
+    });
+});
 
 
-
-
-
-
-
-
-
+</script>
 
 <footer class="footer">
 

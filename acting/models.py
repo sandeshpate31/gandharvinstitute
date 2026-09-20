@@ -70,6 +70,10 @@ class ActingFee(models.Model):
     pro_price = models.DecimalField(max_digits=6, decimal_places=2)
     text=models.TextField(default=True, null=True)
     text2=models.TextField(default=True, null=True)
+    text3=models.TextField(default=True, null=True)
+    text4=models.TextField(default=True, null=True)
+    text5=models.TextField(default=True, null=True)
+    text6=models.TextField(default=True, null=True)
 
     def __str__(self):
         return f"Fees for {self.course.title}"

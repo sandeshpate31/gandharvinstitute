@@ -37,9 +37,17 @@ class singingDurationAdmin(admin.ModelAdmin):
 admin.site.register(singingDuration,singingDurationAdmin)
 
 
+# class singingFeeAdmin(admin.ModelAdmin):
+#     list_display = ('course', 'basic_price', 'pro_price')
+#     search_fields = ('course__title', 'basic_price', 'pro_price')
+#     list_filter = ('course',)
+
+# admin.site.register(singingFee,singingFeeAdmin)
+
+
 class singingFeeAdmin(admin.ModelAdmin):
-    list_display = ('course', 'basic_price', 'pro_price')
-    search_fields = ('course__title', 'basic_price', 'pro_price')
+    list_display = ('course', 'basic_price', 'pro_price','text','text2','text3','text4','text5','text6')
+    search_fields = ('course__title', 'basic_price', 'pro_price','text','text2','text3','text4','text5','text6')
     list_filter = ('course',)
 
 admin.site.register(singingFee,singingFeeAdmin)

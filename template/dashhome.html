@@ -21,7 +21,7 @@
    
    <section class="flex">
 
-      <a class="navbar-brand" href="home.html"><img class="logo" src="posters/Gandharva (1) new.png" alt="" width="100px"
+      <a class="navbar-brand" href="home.html"><img class="logo" src="/static/posters/Gandharva (1) new.png" alt="" width="100px"
          height="200px"></a>
 
       <form action="search.html" method="post" class="search-form">
@@ -37,29 +37,44 @@
       </div>
 
       <div class="profile">
-         <img src="images/pic-1.jpg" class="image" alt="">
-         <h3 class="name">{{request.user}}</h3>
+         <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
+         <h3 class="name"> {{request.user}}</h3>
          <p class="role">student</p>
-         <a href="/dashprofile" class="btn">view profile</a>
+         <a href="/dashprofile" class="btn" >view profile</a>
          <div class="flex-btn">
             <a href="/login" class="option-btn">logout</a>
-            <a href="/dashregister" class="option-btn">register</a>
+            <a href="/dashregiter" class="option-btn">register</a>
          </div>
       </div>
 
    </section>
 
+
+<script>
+ document.addEventListener("DOMContentLoaded", function () {
+     const subpageProfileImage = document.getElementById("subpage-profile");
+ 
+     // Load the saved image from localStorage
+     const savedImage = localStorage.getItem("pro");
+     if (savedImage) {
+         subpageProfileImage.src = savedImage;
+     }
+ });
+ </script>
 </header>   
 
-<div class="side-bar">
-
+<!-- <div class="side-bar">
    <div id="close-btn">
       <i class="fas fa-times"></i>
    </div>
 
    <div class="profile">
-      <img src="images/pic-1.jpg" class="image" alt="">
-      <h3 class="name">{{request.user}}</h3>
+      <div class="profile-img-container">
+         <img id="profile-img" src="images/pic-1.jpg" class="image" alt="Student Photo">
+         <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+         <button class="upload-btn" onclick="document.getElementById('profile-upload').click()">Change Photo</button>
+      </div>
+      <h3 class="name">{{ request.user }}</h3>
       <p class="role">student</p>
       <a href="/dashprofile" class="btn">view profile</a>
    </div>
@@ -72,8 +87,132 @@
       <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
       <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
    </nav>
-
 </div>
+
+<style>
+   .profile {
+   text-align: center;
+   padding: 20px;
+}
+
+.profile-img-container {
+   position: relative;
+   display: inline-block;
+}
+
+.image {
+   width: 100px;
+   height: 100px;
+   border-radius: 50%; /* Circular shape */
+   object-fit: cover;
+   border: 3px solid #ccc;
+}
+
+.upload-btn {
+   position: absolute;
+   bottom: 0;
+   right: 0;
+   background-color: #4CAF50;
+   color: white;
+   border: none;
+   padding: 5px;
+   border-radius: 50%;
+   cursor: pointer;
+}
+
+.upload-btn:hover {
+   background-color: #45a049;
+}
+
+</style>
+<script>
+   document.getElementById('profile-upload').addEventListener('change', function(event) {
+   const file = event.target.files[0];
+   if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+         document.getElementById('profile-img').src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+   }
+});
+
+</script> -->
+<div class="side-bar">
+   <div id="close-btn">
+      <i class="fas fa-times"></i>
+   </div>
+   <div class="profile">
+      <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+      <input type="file" id="upload-photo" accept="image/*" hidden>
+      <label for="upload-photo" class="upload-btn">Upload Photo</label>
+      <h3 class="name">{{ request.user }}</h3>
+      <p class="role">Student</p>
+      <a href="/dashprofile" class="btn">View Profile</a>
+   </div>
+   <nav class="navbar">
+      <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+      <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+      <a href="/dashregiter"><i class="fas fa-question"></i><span>Registration</span></a>
+      <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+      <a href="/payment_page"><i class="fas fa-headset"></i><span>payment</span></a>
+      <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+      <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+   </nav>
+</div>
+
+<style>
+   .profile {
+      text-align: center;
+      margin-bottom: 20px;
+   }
+   .profile .image {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto;
+   }
+   .upload-btn {
+      display: inline-block;
+      color: white;
+      background-color: #4CAF50;
+      padding: 2px 5px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 2px auto 0;
+      text-decoration: none;
+      font-size: 12px;
+   }
+</style>
+
+<script>
+const profileImage = document.getElementById("profile-image");
+const uploadPhoto = document.getElementById("upload-photo");
+
+// Load saved image from Local Storage on page load
+document.addEventListener("DOMContentLoaded", () => {
+   const savedImage = localStorage.getItem("profileImage");
+   if (savedImage) {
+      profileImage.src = savedImage;
+   }
+});
+
+// Handle image upload and save to Local Storage
+uploadPhoto.addEventListener("change", (event) => {
+   const file = event.target.files[0];
+   if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+         const imageData = e.target.result;
+         profileImage.src = imageData;
+         localStorage.setItem("profileImage", imageData);
+      };
+      reader.readAsDataURL(file);
+   }
+});
+</script>
 
 <main class="content"></main>
    <!-- <header>
@@ -103,51 +242,59 @@
        <div class="box box-1">
            <div class="box-left">
                <h4>congratulations {{request.user}}</h4>
-               <p>You have done 72% more sales today. Checkyour new badge in your profile.</p>
+               <p>You have done 72% of your course. Checkyour new badge in your profile.</p>
                <!-- <a href="#">view badges</a> -->
            </div>
            <div class="box-right">
-               <img src="../media/posters/abt-41-1.webp" alt="profile">
+               <img src="../static/posters/student.avif" alt="profile">
            </div>
        </div>
+       {% for stat in stats %}
        <div class="box box-2">
-           <div class="box-details">
-               <h4>54</h4>
-               <span>customers</span>
-           </div>
+         <div class="box-details">
+            <h4>{{ stat.number }}</h4> <!-- Dynamic h4 tag -->
+            <span>{{ stat.label }}</span> <!-- Dynamic span tag -->
+        </div>
+        {% endfor %}
            <div class="box-icon">
                <i class="fas fa-users"></i>
            </div>
        </div>
+       {% for stat1 in stats1 %}
        <div class="box box-3">
            <div class="box-details">
-               <h4>79</h4>
-               <span>projects</span>
+            <h4>{{ stat1.number }}</h4> <!-- Dynamic h4 tag -->
+            <span>{{ stat1.label }}</span> <!-- Dynamic span tag -->
            </div>
+           {% endfor %}
            <div class="box-icon">
                <i class="fas fa-tasks"></i>
            </div>
        </div>
+       {% for stat2 in stats2 %}
        <div class="box box-4">
+
            <div class="box-details">
-               <h4>124</h4>
-               <span>orders</span>
+            <h4>{{ stat2.number }}</h4> <!-- Dynamic h4 tag -->
+            <span>{{ stat2.label }}</span> <!-- Dynamic span tag -->
            </div>
+           {% endfor %}
            <div class="box-icon">
                <i class="fas fa-shopping-bag"></i>
            </div>
        </div>
-      
+       {% for stat3  in stats3 %}
        <div class="box box-5">
            <div class="box-details">
-               <h4>$6k</h4>
-               <span>income</span>
+            <h4>{{ stat3.number }}</h4> <!-- Dynamic h4 tag -->
+            <span>{{ stat3.label }}</span> <!-- Dynamic span tag -->
            </div>
+           {% endfor %}
            <div class="box-icon">
                <i class="fas fa-wallet"></i>
            </div>
        </div>
-       <div class="box box-8">
+       <!-- <div class="box box-8">
          <div class="box-left">
              <h4>profile report</h4>
              <span class="year">year 2021</span>
@@ -157,7 +304,21 @@
          <div class="box-right">
              <i class="fas fa-chart-line"></i>
          </div>
-     </div>
+     </div> -->
+     <div class="box box-8">
+      {% for report in reports %}
+          <div class="box-left">
+              <h4>Profile Report</h4>
+              <span class="year">{{ report.year }}</span>           <!-- Dynamic year -->
+              <span class="percentage">{{ report.percentage }}</span> <!-- Dynamic percentage -->
+              <h3>{{ report.report_value }}</h3>                   <!-- Dynamic h3 value -->
+          </div>
+          <div class="box-right">
+              <i class="fas fa-chart-line"></i>
+          </div>
+      {% endfor %}
+  </div>
+  
 </section>
 
 
@@ -167,7 +328,7 @@
    <div class="box">
       <i class="fas fa-graduation-cap"></i>
       <div>
-         <h3>+10k</h3>
+         <h3>+8</h3>
          <p>online courses</p>
       </div>
    </div>
@@ -175,7 +336,7 @@
    <div class="box">
       <i class="fas fa-user-graduate"></i>
       <div>
-         <h3>+40k</h3>
+         <h3>+20k</h3>
          <p>brilliant students</p>
       </div>
    </div>
@@ -183,7 +344,7 @@
    <div class="box">
       <i class="fas fa-chalkboard-user"></i>
       <div>
-         <h3>+2k</h3>
+         <h3>+50</h3>
          <p>expert tutors</p>
       </div>
    </div>
@@ -192,7 +353,7 @@
       <i class="fas fa-briefcase"></i>
       <div>
          <h3>100%</h3>
-         <p>job placement</p>
+         <p>Skillfull Learning</p>
       </div>
    </div>
 
@@ -201,13 +362,30 @@
 <section>
    <div class="container-look">
        <div class="box-look graph-box">
-           <h2>Activity Bar Graph</h2>
+           <h2>Attendence </h2>
            <canvas id="barChart"></canvas>
        </div>
-       <div class="box-look activities-box">
-           <h2>Activities</h2>
-           <div class="activities" id="activityList"></div>
-       </div>
+         <div class="box-look activities-box">
+         <h2>Upcomming Competitions</h2>
+         <div class="activities" id="activityList"></div>
+       <div id="hiddenActivities" style="display: none;">
+         {% for activity in activities %}
+             <span class="activity-item">{{ activity.name }}</span>
+         {% endfor %}
+     </div>
+       <!-- <div class="box-look activities-box">
+         <h2>Activities</h2>
+         <div class="activities" id="activityList"></div> -->
+     
+         <!-- Hidden elements to store activities in HTML -->
+         <!-- <div id="hiddenActivities" style="display: none;">
+             <span class="activity-item">these two</span>
+             <span class="activity-item">Activity 2</span>
+             <span class="activity-item">Activity 3</span>
+             <span class="activity-item">Activity 4</span>
+         </div> -->
+     </div>
+     
    </div>
    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
    <script src="script.js"></script>
@@ -282,7 +460,7 @@
 const barChart = new Chart(ctx, {
    type: 'bar',
    data: {
-       labels: ['Activity 1', 'Activity 2', 'Activity 3', 'Activity 4'],
+       labels: ['Augest', 'September', 'October', 'November'],
        datasets: [{
            label: 'Activities Count',
            data: [12, 19, 3, 5],
@@ -327,28 +505,40 @@ const barChart = new Chart(ctx, {
    }
 });
 
-// Automatic activities display
-const activities = ['Activity 1', 'Activity 2', 'Activity 3', 'Activity 4'];
-let index = 0;
+    // Automatic activities display from HTML
+    let activities = [];
 
-function displayActivity() {
-   const activityList = document.getElementById('activityList');
-   activityList.innerHTML = '';
-   
-   for (let i = 0; i < 4; i++) {
-       const activityElement = document.createElement('div');
-       activityElement.className = 'activity';
-       activityElement.textContent = activities[(index + i) % activities.length];
-       activityList.appendChild(activityElement);
-   }
+    // Fetch all activity items from the hidden elements
+    const activityItems = document.querySelectorAll('#hiddenActivities .activity-item');
+    activityItems.forEach(item => {
+        activities.push(item.textContent);  // Get text content from each hidden element
+    });
 
-   index++;
-   if (index >= activities.length) {
-       index = 0;
-   }
-}
+    let index = 0;
 
-setInterval(displayActivity, 2000); // Change activities every 2 seconds
+    function displayActivity() {
+        const activityList = document.getElementById('activityList');
+        activityList.innerHTML = '';
+
+        // Display 4 activities at a time
+        for (let i = 0; i < 4; i++) {
+            const activityElement = document.createElement('div');
+            activityElement.className = 'activity';
+            activityElement.textContent = activities[(index + i) % activities.length];
+            activityList.appendChild(activityElement);
+        }
+
+        // Update index to cycle through the activities
+        index++;
+        if (index >= activities.length) {
+            index = 0;
+        }
+    }
+
+    // Automatically update activities every 2 seconds
+    setInterval(displayActivity, 2000);
+
+
 </script>
 
 <!-- <section class="home-grid">

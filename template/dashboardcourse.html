@@ -12,13 +12,17 @@
    <!-- custom css file link  -->
    <link rel="stylesheet" href="../static/css/dashstyle.css">
 
+   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
 </head>
 <body>
    <header class="header">
    
       <section class="flex">
    
-         <a class="navbar-brand" href="#"><img class="logo" src="posters/Gandharva (1) new.png" alt="" width="100px"
+         <a class="navbar-brand" href="#"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt="" width="100px"
             height="200px"></a>
    
          <form action="search.html" method="post" class="search-form">
@@ -34,43 +38,77 @@
          </div>
    
          <div class="profile">
-            <img src="images/pic-1.jpg" class="image" alt="">
+            <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
             <h3 class="name"> {{request.user}}</h3>
             <p class="role">student</p>
-            <a href="/dashprofile" class="btn">view profile</a>
+            <a href="/dashprofile" class="btn" >view profile</a>
             <div class="flex-btn">
                <a href="/login" class="option-btn">logout</a>
-               <a href="/dashregister" class="option-btn">register</a>
+               <a href="/dashregiter" class="option-btn">register</a>
             </div>
          </div>
    
       </section>
-   
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const subpageProfileImage = document.getElementById("subpage-profile");
+    
+        // Load the saved image from localStorage
+        const savedImage = localStorage.getItem("pro");
+        if (savedImage) {
+            subpageProfileImage.src = savedImage;
+        }
+    });
+    </script>
    </header>   
    
    <div class="side-bar">
-   
       <div id="close-btn">
          <i class="fas fa-times"></i>
       </div>
-   
       <div class="profile">
-         <img src="images/pic-1.jpg" class="image" alt="">
-         <h3 class="name"> {{request.user}}</h3>
-         <p class="role">student</p>
-         <a href="/dashprofile" class="btn">view profile</a>
+         <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+         <h3 class="name">{{ request.user }}</h3>
+         <p class="role">Student</p>
+         <a href="/dashprofile" class="btn">View Profile</a>
       </div>
-   
       <nav class="navbar">
-         <a href="/dash"><i class="fas fa-home"></i><span>dashboard</span></a>
-         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>courses</span></a>
-         <a href="/dashregister"><i class="fas fa-question"></i><span>registration</span></a>
-         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>trainers</span></a>
-         <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
-         <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
+         <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>Registration</span></a>
+         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+         <a href="/payment_page"><i class="fas fa-headset"></i><span>payment</span></a>
+         <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+         <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
       </nav>
-   
    </div>
+   
+   <style>
+      .profile {
+         text-align: center;
+         margin-bottom: 20px;
+      }
+      .profile .image {
+         width: 100px;
+         height: 100px;
+         border-radius: 50%;
+         object-fit: cover;
+         display: block;
+         margin: 0 auto;
+      }
+   </style>
+   
+   <script>
+   // Load saved profile image from Local Storage on subpages
+   document.addEventListener("DOMContentLoaded", () => {
+      const savedImage = localStorage.getItem("profileImage");
+      if (savedImage) {
+         document.getElementById("profile-image").src = savedImage;
+      }
+   });
+   </script>
    
 
 <!-- <section class="courses">
@@ -249,31 +287,361 @@
       {% endfor %}
    </div>
 </section>
-
-
 <section>
+   <!-- certificate.html -->
 
-   
-    <h1>Certification of Course</h1>
-
-    <div class="certificate-box">
-        <img src="../static/posters/Untitled_design_(1)[1].png" id="certificate" alt="Certificate">
-    </div>
-
-    <div class="download-buttons">
-        <button onclick="downloadImage()">Download as Image</button>
-        <button onclick="downloadPDF()">Download as PDF</button>
-    </div>
-
-    
 
 </section>
 
-<script>
+
+<!-- <div class="certificate-container" id="certificate">
+   <div class="certificate">
+     <h1 class="certificate-title">CERTIFICATE</h1>
+     <h2 class="certificate-subtitle">OF COMPLETION</h2>
+     <p class="certificate-text">This certificate is proudly presented to</p>
+     <div class="certificate-recipient" id="studentName">[Student Name]</div>
+     <p class="certificate-description">
+       Completed Basic / Advanced course under the <br> Gandharva Institute.
+     </p>
+     <div class="certificate-signatures">
+       <div>
+         <p class="signature">Atharva</p>
+         <p class="role">Manager</p>
+       </div>
+       <div>
+         <p class="signature">Sandesh</p>
+         <p class="role">Institute Head</p>
+       </div>
+     </div>
+   </div>
+ </div>
+ <div class="actions">
+   <button onclick="downloadAsPDF()">Download as PDF</button>
+   <button onclick="downloadAsImage()">Download as Image</button>
+   <button onclick="printCertificate()">Print Certificate</button>
+ </div>
+  -->
+
+
+  <div class="certificate-container" id="certificate">
+   <div class="certificate">
+     <h1 class="certificate-title">CERTIFICATE</h1>
+     <h2 class="certificate-subtitle">OF COMPLETION</h2>
+     <p class="certificate-text">This certificate is proudly presented to</p>
+     <div class="certificate-recipient" id="studentName" contenteditable="true" spellcheck="false">[Student Name]</div>
+     <p class="certificate-description">
+       Completed Basic / Advanced <br>
+       <span id="courseName" contenteditable="true" spellcheck="false">[Course Name]</span> course under the <br> Gandharva Institute.
+     </p>
+     <div class="certificate-signatures">
+       <div>
+         <p class="signature">Atharva</p>
+         <p class="role">Manager</p>
+       </div>
+       <div>
+         <p class="signature">Sandesh</p>
+         <p class="role">Institute Head</p>
+       </div>
+     </div>
+   </div>
+ </div>
+ 
+ <div class="actions">
+   <button onclick="downloadAsPDF()">Download as PDF</button>
+   <button onclick="downloadAsImage()">Download as Image</button>
+   <button onclick="printCertificate()">Print Certificate</button>
+ </div>
+ 
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.4.0/jspdf.umd.min.js"></script>
+ 
+ <script>
+   // Function to download the certificate as a PDF
+   async function downloadAsPDF() {
+     const { jsPDF } = window.jspdf;
+     const certificate = document.getElementById("certificate");
+ 
+     const canvas = await html2canvas(certificate, {
+       useCORS: true,
+       scale: 3,
+       backgroundColor: null,
+     });
+ 
+     const imgData = canvas.toDataURL("image/png");
+     const pdf = new jsPDF("landscape", "mm", "a4");
+     const pdfWidth = pdf.internal.pageSize.getWidth();
+     const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+ 
+     pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+     pdf.save("Certificate.pdf");
+   }
+ 
+   // Function to download the certificate as an image
+   async function downloadAsImage() {
+     const certificate = document.getElementById("certificate");
+ 
+     const canvas = await html2canvas(certificate, {
+       useCORS: true,
+       scale: 3,
+       backgroundColor: null,
+     });
+ 
+     const link = document.createElement("a");
+     link.download = "Certificate.png";
+     link.href = canvas.toDataURL("image/png");
+     link.click();
+   }
+ 
+   // Function to print the certificate
+   async function printCertificate() {
+     const certificate = document.getElementById("certificate");
+ 
+     const canvas = await html2canvas(certificate, {
+       useCORS: true,
+       scale: 3,
+       backgroundColor: null,
+     });
+ 
+     const imgData = canvas.toDataURL("image/png");
+     const printWindow = window.open("", "_blank");
+     printWindow.document.write(`<img src="${imgData}" style="width:100%;">`);
+     printWindow.document.close();
+     setTimeout(() => printWindow.print(), 500);
+   }
+ </script>
+ 
+ <style>
+   /* Centering the certificate container */
+   .certificate-container {
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     width: 100%;
+     height: 100vh;
+     background: linear-gradient(to right, #2c3e50, #4ca1af);
+     padding: 20px;
+   }
+ 
+   .certificate {
+     background: url('/static/posters/cer.jpg') no-repeat center center;
+     background-size: cover;
+     color: #ffd700;
+     padding: 50px;
+     border: 5px solid #ffd700;
+     border-radius: 15px;
+     width: 80%;
+     max-width: 800px;
+     text-align: center;
+     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+     position: relative;
+     animation: fadeIn 2s ease-in-out;
+   }
+ 
+   @keyframes fadeIn {
+     0% {
+       opacity: 0;
+       transform: scale(0.9);
+     }
+     100% {
+       opacity: 1;
+       transform: scale(1);
+     }
+   }
+ 
+   .certificate-title {
+     font-size: 60px;
+     font-weight: bold;
+     text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8);
+     letter-spacing: 2px;
+   }
+ 
+   .certificate-subtitle {
+     font-size: 28px;
+     margin: 10px 0;
+     text-transform: uppercase;
+   }
+ 
+   .certificate-text {
+     font-size: 20px;
+     margin: 20px 0;
+     font-weight: 600;
+   }
+ 
+   .certificate-recipient {
+     font-size: 36px;
+     font-weight: bold;
+     margin: 20px 0;
+     color: #fff;
+     text-shadow: 2px 2px 6px #ffd700;
+     text-decoration: underline;
+   }
+ 
+   .certificate-description {
+     font-size: 18px;
+     margin: 10px 0 30px;
+   }
+ 
+   .certificate-signatures {
+     display: flex;
+     justify-content: space-between;
+     margin-top: 40px;
+   }
+ 
+   .signature {
+     font-size: 24px;
+     font-weight: bold;
+     text-shadow: 1px 1px 4px #ffd700;
+   }
+ 
+   .role {
+     font-size: 20px;
+     font-style: italic;
+     margin-top: 5px;
+   }
+ 
+   .actions {
+     margin-top: 20px;
+     text-align: center;
+   }
+ 
+   button {
+     margin: 5px;
+     padding: 12px 25px;
+     font-size: 16px;
+     background-color: #333;
+     color: white;
+     border: 2px solid #ffd700;
+     cursor: pointer;
+     transition: 0.3s;
+     border-radius: 8px;
+   }
+ 
+   button:hover {
+     background-color: #ffd700;
+     color: black;
+     transform: translateY(-2px);
+     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+   }
+ </style>
+ 
+ <!-- <script>
+   // Function to download the certificate as PDF
+   function downloadAsPDF() {
+     const certificate = document.getElementById("certificate");
+ 
+     // Ensure styles and design are preserved
+     html2canvas(certificate, {
+       scale: 3, // High resolution for PDF
+       useCORS: true, // Handles external resources like images
+       logging: true,
+     }).then((canvas) => {
+       const imgData = canvas.toDataURL("image/png");
+       const pdf = new jsPDF("landscape", "mm", "a4");
+ 
+       // Calculate dimensions for the PDF
+       const pdfWidth = pdf.internal.pageSize.getWidth();
+       const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+ 
+       pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+       pdf.save("Certificate.pdf");
+     });
+   }
+ 
+   // Function to download the certificate as an image (PNG)
+   function downloadAsImage() {
+     const certificate = document.getElementById("certificate");
+ 
+     // Ensure styles and design are preserved
+     html2canvas(certificate, {
+       scale: 3, // High resolution for image
+       useCORS: true, // Handles external resources like images
+       logging: true,
+     }).then((canvas) => {
+       const link = document.createElement("a");
+       link.download = "Certificate.png";
+       link.href = canvas.toDataURL("image/png");
+       link.click();
+     });
+   }
+ 
+   // Function to print the certificate
+   function printCertificate() {
+     const certificate = document.getElementById("certificate");
+ 
+     // Open a new window and write the certificate HTML
+     const printWindow = window.open("", "_blank");
+     printWindow.document.write(`
+       <html>
+         <head>
+           <style>
+             body {
+               margin: 0;
+               padding: 0;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;
+               background: linear-gradient(to right, #2c3e50, #4ca1af);
+             }
+             #certificate {
+               width: 100%;
+               max-width: 800px;
+               height: auto;
+               border: none;
+               box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+             }
+           </style>
+         </head>
+         <body>
+           ${certificate.outerHTML}
+         </body>
+       </html>
+     `);
+ 
+     printWindow.document.close();
+ 
+     // Add delay for styles to load before printing
+     setTimeout(() => {
+       printWindow.print();
+       printWindow.close();
+     }, 500);
+   }
+ </script>
+  -->
+<!-- <section>
+
+   
+    <h1>Certification of Course</h1> -->
+
+    <!-- <div class="certificate-box">
+        <img src="../static/posters/Untitled_design_(1)[1].png" id="certificate" alt="Certificate">
+    </div> -->
+    <!-- <div class="certificate-box">
+      <img src="../static/posters/Untitled_design_(1)[1].png" id="certificate" alt="Certificate">
+      <p>Name: {{ request.username }}</p> <!-- Display User's Name -->
+  <!-- </div> --> -->
+
+    <!-- <div class="download-buttons">
+        <button onclick="downloadImage()">Download as Image</button>
+        <button onclick="downloadPDF()">Download as PDF</button>
+    </div> -->
+
+    <!-- <div class="download-buttons">
+      <button onclick="downloadImage()">Download as Image</button>
+      <button onclick="downloadPDF()">Download as PDF</button>
+      <button onclick="window.print()">Print Certificate</button> <!-- Print Button -->
+  <!-- </div>
+
+    
+
+</section> --> 
+
+<!-- <script>
    function downloadImage() {
        const link = document.createElement('a');
        link.href = 'Untitled_design_(1)[1].png'; // Path to the image
        link.download = 'certificate.png'; // Download as PNG
+       
        document.body.appendChild(link);
        link.click();
        document.body.removeChild(link);
@@ -285,10 +653,31 @@
        doc.addImage(imgData, 'PNG', 15, 40, 180, 160);
        doc.save('certificate.pdf');
    }
-</script>
+</script> -->
+
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  function downloadImage() {
+      const link = document.createElement('a');
+      link.href = document.getElementById('certificate').src;
+      link.download = 'certificate.png'; // Download as PNG
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+  }
+
+  function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const imgData = document.getElementById('certificate').src;
+      const doc = new jsPDF();
+      doc.addImage(imgData, 'PNG', 15, 40, 180, 160);
+      doc.save('certificate.pdf');
+  }
+</script> -->
 
 <!-- Add jsPDF library for PDF functionality -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script> -->
 
 <style>
   

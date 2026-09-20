@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static%}
+
+<head>
+   <meta charset="UTF-8">
+   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>register</title>
+
+   <!-- font awesome cdn link  -->
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css">
+
+   <!-- custom css file link  -->
+   <link rel="stylesheet" href="../static/css/dashstyle.css">
+
+
+ 
+
+</head>
+<body>
+
+   <header class="header">
+   
+      <section class="flex">
+   
+         <a class="navbar-brand" href="home.html"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt="" width="100px"
+            height="200px"></a>
+   
+         <form action="search.html" method="post" class="search-form">
+            <input type="text" name="search_box" required placeholder="search courses..." maxlength="100">
+            <button type="submit" class="fas fa-search"></button>
+         </form>
+   
+         <div class="icons">
+            <div id="menu-btn" class="fas fa-bars"></div>
+            <div id="search-btn" class="fas fa-search"></div>
+            <div id="user-btn" class="fas fa-user"></div>
+            <div id="toggle-btn" class="fas fa-sun"></div>
+         </div>
+   
+         <div class="profile">
+            <img src="images/pic-1.jpg" class="image" alt="" id="subpage-profile"  >
+            <h3 class="name"> {{request.user}}</h3>
+            <p class="role">student</p>
+            <a href="/dashprofile" class="btn" >view profile</a>
+            <div class="flex-btn">
+               <a href="/login" class="option-btn">logout</a>
+               <a href="/dashregiter" class="option-btn">register</a>
+            </div>
+         </div>
+   
+      </section>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const subpageProfileImage = document.getElementById("subpage-profile");
+    
+        // Load the saved image from localStorage
+        const savedImage = localStorage.getItem("pro");
+        if (savedImage) {
+            subpageProfileImage.src = savedImage;
+        }
+    });
+    </script>
+   </header>   
+   
+   <!-- <div class="side-bar">
+   
+      <div id="close-btn">
+         <i class="fas fa-times"></i>
+      </div>
+   
+      <div class="profile">
+         <img src="images/pic-1.jpg" class="image" alt="">
+         <h3 class="name"> {{request.user}}</h3>
+         <p class="role">student</p>
+         <a href="/dashprofile" class="btn">view profile</a>
+      </div>
+   
+      <nav class="navbar">
+         <a href="/dash"><i class="fas fa-home"></i><span>dashboard</span></a>
+         <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>courses</span></a>
+         <a href="/dashregiter"><i class="fas fa-question"></i><span>registration</span></a>
+         <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>trainers</span></a>
+         <a href="/dashhelp"><i class="fas fa-chalkboard-user"></i><span>help and supports</span></a>
+         <a href="/login"><i class="fas fa-headset"></i><span>logout</span></a>
+      </nav>
+   
+   </div>
+
+ -->
+
+ <div class="side-bar">
+    <div id="close-btn">
+       <i class="fas fa-times"></i>
+    </div>
+    <div class="profile">
+       <img id="profile-image" src="images/pic-1.jpg" class="image" alt="Profile Picture">
+       <h3 class="name">{{ request.user }}</h3>
+       <p class="role">Student</p>
+       <a href="/dashprofile" class="btn">View Profile</a>
+    </div>
+    <nav class="navbar">
+       <a href="/dash"><i class="fas fa-home"></i><span>Dashboard</span></a>
+       <a href="/dashcourse"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+       <a href="/dashregister"><i class="fas fa-question"></i><span>Registration</span></a>
+       <a href="/dashtrainer"><i class="fas fa-chalkboard-user"></i><span>Trainers</span></a>
+       <a href="/payment_page"><i class="fas fa-headset"></i><span>payment</span></a>
+       <a href="/dashhelp"><i class="fas fa-headset"></i><span>Help and Support</span></a>
+       <a href="/login"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+    </nav>
+ </div>
+ 
+ <style>
+    .profile {
+       text-align: center;
+       margin-bottom: 20px;
+    }
+    .profile .image {
+       width: 100px;
+       height: 100px;
+       border-radius: 50%;
+       object-fit: cover;
+       display: block;
+       margin: 0 auto;
+    }
+ </style>
+ 
+ <script>
+ // Load saved profile image from Local Storage on subpages
+ document.addEventListener("DOMContentLoaded", () => {
+    const savedImage = localStorage.getItem("profileImage");
+    if (savedImage) {
+       document.getElementById("profile-image").src = savedImage;
+    }
+ });
+ </script>
+ 
+
+
+   
+
+<!-- <figure>
+    <div class="container-load">
+        <h1 class="main-heading-load">
+            🎭 Drama Institute Admission Form
+        </h1> -->
+
+        <!-- Form Section -->
+        <!-- <form id="admission-form" class="form-section">
+            <div class="form-section">
+                <h2 class="section-heading">Personal Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name</label>
+                        <input type="text" id="first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" id="last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" placeholder="Enter age" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father-name">Father's Full Name</label>
+                        <input type="text" id="father-name" placeholder="Enter father's full name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="father-occupation">Father's Occupation</label>
+                        <input type="text" id="father-occupation" placeholder="Enter father's occupation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="father-contact">Father's Contact Number</label>
+                        <input type="text" id="father-contact" placeholder="Enter father's contact number" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Address Details -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Address Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="permanent-address">Permanent Address</label>
+                        <input type="text" id="permanent-address" placeholder="Enter permanent address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temporary-address">Temporary Address</label>
+                        <input type="text" id="temporary-address" placeholder="Enter temporary address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="Enter city" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="Enter state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" placeholder="Enter country" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" placeholder="Enter pincode" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Academic Details -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Academic Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="previous-school">Previous School</label>
+                        <input type="text" id="previous-school" placeholder="Enter previous school" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualification">Qualification</label>
+                        <input type="text" id="qualification" placeholder="Enter qualification" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="degree-name">Degree Name</label>
+                        <input type="text" id="degree-name" placeholder="Enter degree name" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Drama Background Information -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Drama Background Information</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="drama-training">Previous Training in Drama</label>
+                        <input type="text" id="drama-training" placeholder="Enter training details" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="theatre-experience">Theatre Experience</label>
+                        <input type="text" id="theatre-experience" placeholder="Enter theatre experience" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="performance-experience">Performance Experience</label>
+                        <input type="text" id="performance-experience" placeholder="Enter performance experience" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="special-skills">Special Skills (e.g., dance, music)</label>
+                        <input type="text" id="special-skills" placeholder="Enter special skills" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="acting-group">Participation in Acting Groups/Societies</label>
+                        <input type="text" id="acting-group" placeholder="Enter details" required>
+                    </div>
+                </div>
+            </div>
+
+
+
+ -->
+
+
+            
+            <!-- Course Selection -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Course Selection</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="desired-course">Select Desired Course</label>
+                        <select id="desired-course" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="acting">Acting</option>
+                            <option value="dancing">Dancing</option>
+                            <option value="costume">Costume Design</option>
+                            <option value="set">Set Design</option>
+                            <option value="property">Property Management</option>
+                            <option value="singing">Singing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience-level">Experience Level</label>
+                        <select id="experience-level" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="basic">Basic</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Document Upload -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Document Upload</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Passport-sized Photo</label>
+                        <input type="file" id="photo-upload" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signature-upload">Upload Signature</label>
+                        <input type="file" id="signature-upload" accept="image/*" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Final Step -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Terms and Conditions</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the terms and conditions</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Submit Application</button>
+        </form> -->
+
+        <!-- Validation Message Section -->
+        <!-- <div id="validation-message" class="validation-message">
+            <div class="validation-content">
+                <h2>Application Submitted Successfully!</h2>
+                <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+                <button class="back-button" onclick="goBack()">Back to Form</button>
+            </div>
+        </div>
+    </div>
+</figure> -->
+
+
+<!-- 
+<figure>
+    <div class="container-load">
+        <h1 class="main-heading-load">
+            🎭 Drama Institute Admission Form
+        </h1> -->
+
+        <!-- Form Section -->
+        <!-- <form id="admission-form" class="form-section" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-section">
+                <h2 class="section-heading">Personal Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+                        <input type="text" id="first_name" name="first_name" value="{{ form.first_name.value|default_if_none:'' }}" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" value="{{ form.last_name.value|default_if_none:'' }}" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" value="{{ form.age.value|default_if_none:'' }}" placeholder="Enter age" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" value="{{ form.dob.value|default_if_none:'' }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male" {% if form.gender.value == 'male' %}selected{% endif %}>Male</option>
+                            <option value="female" {% if form.gender.value == 'female' %}selected{% endif %}>Female</option>
+                            <option value="other" {% if form.gender.value == 'other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_name">Father's Full Name</label>
+                        <input type="text" id="father_name" name="father_name" value="{{ form.father_name.value|default_if_none:'' }}" placeholder="Enter father's full name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="father_occupation">Father's Occupation</label>
+                        <input type="text" id="father_occupation" name="father_occupation" value="{{ form.father_occupation.value|default_if_none:'' }}" placeholder="Enter father's occupation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="father_contact">Father's Contact Number</label>
+                        <input type="text" id="father_contact" name="father_contact" value="{{ form.father_contact.value|default_if_none:'' }}" placeholder="Enter father's contact number" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Address Details -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Address Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="permanent_address">Permanent Address</label>
+                        <input type="text" id="permanent_address" name="permanent_address" value="{{ form.permanent_address.value|default_if_none:'' }}" placeholder="Enter permanent address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temporary_address">Temporary Address</label>
+                        <input type="text" id="temporary_address" name="temporary_address" value="{{ form.temporary_address.value|default_if_none:'' }}" placeholder="Enter temporary address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" name="city" value="{{ form.city.value|default_if_none:'' }}" placeholder="Enter city" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" name="state" value="{{ form.state.value|default_if_none:'' }}" placeholder="Enter state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" name="country" value="{{ form.country.value|default_if_none:'' }}" placeholder="Enter country" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" id="pincode" name="pincode" value="{{ form.pincode.value|default_if_none:'' }}" placeholder="Enter pincode" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Academic Details -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Academic Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="previous_school">Previous School</label>
+                        <input type="text" id="previous_school" name="previous_school" value="{{ form.previous_school.value|default_if_none:'' }}" placeholder="Enter previous school name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualification">Qualification</label>
+                        <input type="text" id="qualification" name="qualification" value="{{ form.qualification.value|default_if_none:'' }}" placeholder="Enter your qualification" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="degree_name">Degree Name</label>
+                        <input type="text" id="degree_name" name="degree_name" value="{{ form.degree_name.value|default_if_none:'' }}" placeholder="Enter degree name" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Drama Background Information -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Drama Background Information</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="previous_training">Previous Training in Drama</label>
+                        <input type="text" id="previous_training" name="previous_training" value="{{ form.previous_training.value|default_if_none:'' }}" placeholder="Enter details of previous training" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="theatre_experience">Theatre Experience</label>
+                        <input type="text" id="theatre_experience" name="theatre_experience" value="{{ form.theatre_experience.value|default_if_none:'' }}" placeholder="Enter theatre experience" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="special_skills">Special Skills (e.g., Dance, Music)</label>
+                        <input type="text" id="special_skills" name="special_skills" value="{{ form.special_skills.value|default_if_none:'' }}" placeholder="Enter your special skills" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Course Selection -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Course Selection</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="desired_course">Select Desired Course</label>
+                        <select id="desired_course" name="desired_course" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="acting" {% if form.desired_course.value == 'acting' %}selected{% endif %}>Acting</option>
+                            <option value="dancing" {% if form.desired_course.value == 'dancing' %}selected{% endif %}>Dancing</option>
+                            <option value="costume" {% if form.desired_course.value == 'costume' %}selected{% endif %}>Costume</option>
+                            <option value="set" {% if form.desired_course.value == 'set' %}selected{% endif %}>Set</option>
+                            <option value="property" {% if form.desired_course.value == 'property' %}selected{% endif %}>Property</option>
+                            <option value="singing" {% if form.desired_course.value == 'singing' %}selected{% endif %}>Singing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience_level">Experience Level</label>
+                        <select id="experience_level" name="experience_level" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="basic" {% if form.experience_level.value == 'basic' %}selected{% endif %}>Basic</option>
+                            <option value="advanced" {% if form.experience_level.value == 'advanced' %}selected{% endif %}>Advanced</option>
+                        </select>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Document Upload -->
+            <!-- <div class="form-section">
+                <h2 class="section-heading">Document Upload</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="photo">Upload Passport-Sized Photo</label>
+                        <input type="file" id="photo" name="photo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signature">Upload Signature</label>
+                        <input type="file" id="signature" name="signature" required>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Terms and Conditions & Submit -->
+            <!-- <div class="form-section">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the terms and conditions</label>
+                    </div>
+                </div>
+                <button type="submit" class="submit-button">Submit Application</button>
+            </div> -->
+
+            <!-- Success message logic -->
+            <!-- {% if success %}
+                <div id="validation-message" class="validation-message">
+                    <div class="validation-content">
+                        <h2>Application Submitted Successfully!</h2>
+                        <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+                        <button class="back-button" onclick="goBack()">Back to Form</button>
+                    </div>
+                </div>
+            {% endif %}
+        </form>
+    </div>
+</figure> -->
+<!-- {% if success %}
+    <div class="validation-message">
+        <h2>Application Submitted Successfully!</h2>
+        <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+        <button type="button" onclick="window.location.reload();">Back to Form</button>
+    </div>
+{% else %}
+    <form action="{% url 'dashregiter' %}"   id="admission-form" class="form-section"  method="POST" enctype="multipart/form-data"  novalidate="novalidate" name="Admission">
+        {% csrf_token %}
+        <!-- The rest of your form HTML here... 
+        <button type="submit" class="submit-button">Submit Application</button>
+    </form>
+{% endif %} -->
+
+<figure>
+    <div class="container-load">
+        <h1 class="main-heading-load">🎭 Drama Institute Admission Form</h1>
+
+        <!-- Form Section -->
+
+        {% if success %}
+    
+        <div class="validation-message">
+            <h2>Application Submitted Successfully!</h2> 
+            <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+            <a href="{% url 'dashregiter' %}"><button type="button" class="back-button" >Back to Form</button></a>
+        </div>
+{% else %}
+        <form action="{% url 'dashregiter' %}"    method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <!-- {% if success %}
+            <div class="validation-message">
+                <h2>Application Submitted Successfully!</h2>
+                <p>Your application has been submitted successfully. Please ensure you pay the required fees to complete your admission process.</p>
+                <button type="button" onclick="window.location.reload();">Back to Form</button>
+            </div>
+            {% endif %}
+             -->
+            <!-- Personal Details -->
+            <div class="form-section">
+                <h2 class="section-heading">Personal Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name" name="first-name">First Name</label>
+                        <input type="text" name="first-name" id="first-name" placeholder="Enter first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name</label>
+                        <input type="text" name="last-name" id="last-name" placeholder="Enter last name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" name="age" id="age" placeholder="Enter age" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone_no">phone no</label>
+                        <input type="tel" name="phone_no" id="phone_no" placeholder="Enter youre phone no" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gmail">gmail </label>
+                        <input type="email" name="gmail" id="gmail" placeholder="Enter youre Email id" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        <input type="date" name="dob" id="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select name="gender" id="gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="father-name">Father's Full Name</label>
+                        <input type="text" name="father-name" id="father-name" placeholder="Enter father's full name" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="father-occupation">Father's Occupation</label>
+                        <input type="text" name="father-occupation" id="father-occupation" placeholder="Enter father's occupation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="father-contact">Father's Contact Number</label>
+                        <input type="text" name="father-contact" id="father-contact" placeholder="Enter father's contact number" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Address Details -->
+            <div class="form-section">
+                <h2 class="section-heading">Address Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="permanent-address">Permanent Address</label>
+                        <input type="text" name="permanent-address" id="permanent-address" placeholder="Enter permanent address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="temporary-address">Temporary Address</label>
+                        <input type="text" name="temporary-address" id="temporary-address" placeholder="Enter temporary address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" name="city" id="city" placeholder="Enter city" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" name="state" id="state" placeholder="Enter state" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" name="country" id="country" placeholder="Enter country" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode</label>
+                        <input type="text" name="pincode" id="pincode" placeholder="Enter pincode" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Details -->
+            <div class="form-section">
+                <h2 class="section-heading">Academic Details</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="previous-school">Previous School</label>
+                        <input type="text" name="previous-school" id="previous-school" placeholder="Enter previous school" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="qualification">Qualification</label>
+                        <input type="text" name="qualification" id="qualification" placeholder="Enter qualification" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="degree-name">Degree Name</label>
+                        <input type="text" name="degree-name" id="degree-name" placeholder="Enter degree name" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drama Background Information -->
+            <div class="form-section">
+                <h2 class="section-heading">Drama Background Information</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="drama-training">Previous Training in Drama</label>
+                        <input type="text" name="drama-training" id="drama-training" placeholder="Enter training details" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="theatre-experience">Theatre Experience</label>
+                        <input type="text" name="theatre-experience" id="theatre-experience" placeholder="Enter theatre experience" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="performance-experience">Performance Experience</label>
+                        <input type="text" name="performance-experience" id="performance-experience" placeholder="Enter performance experience" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="special-skills">Special Skills (e.g., dance, music)</label>
+                        <input type="text" name="special-skills" id="special-skills" placeholder="Enter special skills" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="acting-group">Participation in Acting Groups/Societies</label>
+                        <input type="text" name="acting-group" id="acting-group" placeholder="Enter details" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div class="form-section">
+                <h2 class="section-heading">Course Selection</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="desired-course">Select Desired Course</label>
+                        <select name="desired-course" id="desired-course" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="acting">Acting</option>
+                            <option value="dancing">Dancing</option>
+                            <option value="costume">Costume Design</option>
+                            <option value="set">Set Design</option>
+                            <option value="property">Property Management</option>
+                            <option value="singing">Singing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="experience-level">Experience Level</label>
+                        <select name="experience-level" id="experience-level" required>
+                            <option value="" disabled selected>Select Level</option>
+                            <option value="basic">Basic</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Upload -->
+            <div class="form-section">
+                <h2 class="section-heading">Document Upload</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="photo-upload">Upload Passport-sized Photo</label>
+                        <input type="file" name="photo-upload" id="photo-upload" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signature-upload">Upload Signature</label>
+                        <input type="file" name="signature-upload" id="signature-upload" accept="image/*" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Step -->
+            <div class="form-section">
+                <h2 class="section-heading">Terms and Conditions</h2>
+                <div class="line"></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="checkbox" name="terms" id="terms" required>
+                        <label for="terms">I agree to the terms and conditions</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Submit Application</button>
+        </form>
+        {% endif %}
+
+    </div>
+</figure>
+
+<script>
+    document.getElementById('admission-form').onsubmit = function(event) {
+        event.preventDefault(); // Prevent the form from submitting normally
+
+        // Here you can add your form validation logic
+
+        // Show validation message
+        document.getElementById('admission-form').style.display = 'none'; // Hide the form
+        document.getElementById('validation-message').style.display = 'block'; // Show the validation message
+    };
+
+    function goBack() {
+        document.getElementById('admission-form').style.display = 'block'; // Show the form again
+        document.getElementById('validation-message').style.display = 'none'; // Hide the validation message
+    }
+</script>
+<style>
+    /* Container for validation message */
+.validation-message {
+    background-color: #f0f8ff; /* Light blue background */
+    border: 2px solid #4caf50; /* Green border */
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); /* Box shadow for 3D effect */
+    animation: fadeIn 1s ease-in-out; /* Fade-in animation */
+}
+
+/* Heading style */
+.validation-message h2 {
+    color: #4caf50; /* Green color for success */
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Subtle text shadow */
+}
+
+/* Paragraph style */
+.validation-message p {
+    color: #333;
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+/* Button style with 3D effect */
+.back-button {
+    background-color: #4caf50; /* Green background */
+    color: white;
+    font-size: 1.2em;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); /* 3D box shadow */
+}
+
+/* 3D hover effect on button */
+.back-button:hover {
+    background-color: #45a049; /* Slightly darker green on hover */
+    transform: translateY(-5px); /* Move upwards on hover */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); /* Increase shadow for 3D effect */
+}
+
+/* Animation for fade-in */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+<script>
+    // JavaScript to handle "Back to Form" button
+document.querySelector('.back-button').addEventListener('click', function() {
+    // Logic to go back to the form
+    // For simplicity, we'll just scroll back to the form section
+    document.querySelector('form').scrollIntoView({ behavior: 'smooth' });
+});
+
+</script>
+<style>
+    /* Existing CSS styles... */
+
+    figure {
+        font-family: 'Arial', sans-serif;
+        background-color: #f0f4f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container-load {
+        background: #fff;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        border-radius: 8px;
+        max-width: 800px;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .main-heading-load {
+        text-align: center;
+        font-size: 4.5em;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .form-section{
+        margin-bottom: 20px;
+    }
+
+    .section-heading {
+        font-size: 2.5em;
+        color: #ff5722;
+        margin-bottom: 5px;
+    }
+
+    .line {
+        height: 2px;
+        background: #007bff;
+        margin-bottom: 10px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+    }
+
+    .form-group {
+        flex: 1;
+        min-width: 200px;
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+        color: #0056b3;
+    }
+
+    .form-group input,
+    .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+        font-size: 1.5em;
+    }
+
+    .submit-button {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        font-size: 1.5em;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .submit-button:hover {
+        background: #0056b3;
+    }
+
+   
+    
+</style>
+
+   
+
+
+
+
+
+
+
+<!-- 
+<footer class="footer">
+
+   &copy; copyright @ 2022 by <span>mr. web designer</span> | all rights reserved!
+
+</footer> -->
+
+<!-- custom js file link  -->
+<script src="../static/js/dashscript.js"></script>
+
+   
+</body>
+</html>
