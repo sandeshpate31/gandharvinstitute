@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoint = "gandharvinstitute.wsgi:application"
