@@ -188,3 +188,18 @@ CSRF_TRUSTED_ORIGINS = os.environ.get(
     "CSRF_TRUSTED_ORIGINS",
     "https://gandharva-natyakalasaskar-90glbq5da-sandesh-pate.vercel.app"
 ).split(",")
+
+import os
+import shutil
+
+if os.environ.get('VERCEL'):
+    tmp_db = '/tmp/db.sqlite3'
+    src_db = BASE_DIR / 'db.sqlite3'
+    if not os.path.exists(tmp_db) and src_db.exists():
+        shutil.copy2(src_db, tmp_db)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': tmp_db,
+        }
+    }

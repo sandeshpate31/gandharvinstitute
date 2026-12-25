@@ -8,5 +8,4 @@ node_modules/
 media/
 Screenshots/
 staticfiles/
-*.sqlite3
 *.log
