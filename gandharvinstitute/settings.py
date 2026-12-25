@@ -20,12 +20,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-)ewugip!^4)5%3&$2=yfg_h-l&97d4$%l&_n5knq#4il$g*b68'
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "local-dev-only-change-me")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "localhost,127.0.0.1,.vercel.app").split(",")
 
 
 # Application definition
@@ -87,7 +87,10 @@ LOGOUT_REDIRECT_URL = '/login/'  # Redirect after logout
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['template'],
+        'DIRS': [
+    BASE_DIR / 'template',
+    BASE_DIR / 'dashtemplate',
+                ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -169,8 +172,8 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
 
 # settings.py
-RAZORPAY_API_KEY = 'rzp_test_Z2t2CxDto3obxk'  # Your Razorpay API Key
-RAZORPAY_API_SECRET = 'PdIQAOBRyzreSUEE8WXzuHkY'  # Your Razorpay Secret Key
+RAZORPAY_API_KEY = os.environ.get("RAZORPAY_API_KEY", "")
+RAZORPAY_API_SECRET = os.environ.get("RAZORPAY_API_SECRET", "")
 
 
 
@@ -180,3 +183,8 @@ RAZORPAY_API_SECRET = 'PdIQAOBRyzreSUEE8WXzuHkY'  # Your Razorpay Secret Key
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
  
+
+CSRF_TRUSTED_ORIGINS = os.environ.get(
+    "CSRF_TRUSTED_ORIGINS",
+    "https://gandharva-natyakalasaskar-90glbq5da-sandesh-pate.vercel.app"
+).split(",")

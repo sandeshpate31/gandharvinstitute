@@ -133,7 +133,7 @@
     <!-- navbar starts -->
     <nav class="navbar navbar-expand-lg navbar-light bg-dark" id="header-nav">
       <div class="container-fluid">
-        <a class="navbar-brand" href="home.html"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt=""
+        <a class="navbar-brand" href="{% url 'home' %}"><img class="logo" src="../static/posters/Gandharva (1) new.png" alt=""
             width="30" height="24"></a>
         <button id="nav" class="navbar-toggler" id="nav" style="background-color:#8b1500" type="button"
           data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
@@ -144,12 +144,12 @@
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item ">
-              <a class="nav-link active s" aria-current="page" href="home.html"
+              <a class="nav-link active s" aria-current="page" href="/"
                 onMouseOver="this.style.color='rgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">Home</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link " href="movies.html" onMouseOver="this.style.color='rgb(144,118,236)'"
+              <a class="nav-link " href="/about/" onMouseOver="this.style.color='rgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">Aboutus</a>
             </li>
             <!--<li class="nav-item">
@@ -160,18 +160,18 @@
               <div>
                 <div class="dropdown"
                   style="position: relative; disPlay: inline-block; padding-top: 5px; padding-left: 15px;">
-                  <a class="nav-link " href="web-series.html" onMouseOver="this.style.color='rgb(144,118,236)'"
+                  <a class="nav-link " href="/course/" onMouseOver="this.style.color='rgb(144,118,236)'"
                     onMouseOut="this.style.color='rgb(144,118,236)'">Course</a>
                   <!--<button class="btn btn-outline-danger dropdown-toggle" type="button" id="dropdownMenuButton" style="font-size:20px;">
                                     Genres
                                 </button>-->
                   <div class="dropdown-content" style="color:#fff">
-                    <a href="popular.html">singing course</a>
-                    <a href="crime.html">acting course</a>
-                    <a href="suspense.html">dance course</a>
-                    <a href="action.html">flimaking course </a>
-                    <a href="fantasy.html">costume desiging</a>
-                    <a href="documentary.html">set and property desiging</a>
+                    <a href="/singing/">singing course</a>
+                    <a href="/acting/">acting course</a>
+                    <a href="/dancing/">dance course</a>
+                    <a href="/flimmaking/">flimaking course </a>
+                    <a href="/costume/">costume desiging</a>
+                    <a href="/set/">set and property desiging</a>
 
                   </div>
                 </div>
@@ -181,7 +181,7 @@
 
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="kids.html" onMouseOver="this.style.color='rgb(144,118,236)'"
+              <a class="nav-link" href="/play/" onMouseOver="this.style.color='rgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">Plays</a>
             </li>
             <!-- <li class="nav-item">
@@ -191,14 +191,13 @@
 
 
             <li class="nav-item">
-              <a class="nav-link" href="contactus.html" onMouseOver="this.style.color='rgbrgb(144,118,236)'"
+              <a class="nav-link" href="/contact/" onMouseOver="this.style.color='rgbrgb(144,118,236)'"
                 onMouseOut="this.style.color='rgb(144,118,236)'">ContactUs</a>
             </li>
 
             <div style="position: relative; display: inline-block; padding-top: 5px; padding-left: 15px;">
               <li>
-                <button type="button" class="btn btn-light" onclick="logout()" onMouseOver="this.style.color='black'"
-                  onMouseOut="this.style.color='white'">Login</button>
+                <a href="/login/" class="btn btn-light">Login</a>
               </li>
             </div>
           </ul>
@@ -810,7 +809,7 @@ background-color: #0056b3;
       <hr class="footer-hr">
       <div class="footer-content">
         <div class="footer-left">
-          <a href="home.html"><img class="footer-logo" src="../static/posters/Gandharva (1) new.png" alt="" width="30"
+          <a href="/"><img class="footer-logo" src="../static/posters/Gandharva (1) new.png" alt="" width="30"
               height="24"></a>
           <p class="footer-bottom-tagline"></p>
         </div>
@@ -832,23 +831,23 @@ background-color: #0056b3;
         <div class="footer-middle">
           <h2 class="footer-heading">course</h2>
           <ul class="footer-middle-list">
-            <li class="footer-middle-list-item"><a href="home.html">Acting Course</a> </li>
-            <li class="footer-middle-list-item"><a href="web-series.html">Singing Course</a> </li>
-            <li class="footer-middle-list-item"><a href="kids.html">Dance Course</a> </li>
-            <li class="footer-middle-list-item"><a href="news.html">Flimmaking Course</a> </li>
-            <li class="footer-middle-list-item"><a href="premium.html">Costume Desiging</a> </li>
-            <li class="footer-middle-list-item"><a href="faq.html">Set And Property Designing</a> </li>
+            <li class="footer-middle-list-item"><a href="/acting/">Acting Course</a> </li>
+            <li class="footer-middle-list-item"><a href="/singing/">Singing Course</a> </li>
+            <li class="footer-middle-list-item"><a href="/dancing/">Dance Course</a> </li>
+            <li class="footer-middle-list-item"><a href="/flimmaking/">Flimmaking Course</a> </li>
+            <li class="footer-middle-list-item"><a href="/costume/">Costume Desiging</a> </li>
+            <li class="footer-middle-list-item"><a href="/set/">Set And Property Designing</a> </li>
           </ul>
         </div>
         <div class="footer-middle">
           <h2 class="footer-heading">QUICK LINKS</h2>
           <ul class="footer-middle-list">
-            <li class="footer-middle-list-item"><a href="home.html">Home</a> </li>
-            <li class="footer-middle-list-item"><a href="web-series.html">aboutus</a> </li>
-            <li class="footer-middle-list-item"><a href="kids.html">course</a> </li>
-            <li class="footer-middle-list-item"><a href="news.html">plays</a> </li>
-            <li class="footer-middle-list-item"><a href="premium.html">Contact Us</a> </li>
-            <li class="footer-middle-list-item"><a href="faq.html">Log In</a> </li>
+            <li class="footer-middle-list-item"><a href="/">Home</a> </li>
+            <li class="footer-middle-list-item"><a href="/about/">aboutus</a> </li>
+            <li class="footer-middle-list-item"><a href="/course/">course</a> </li>
+            <li class="footer-middle-list-item"><a href="/play/">plays</a> </li>
+            <li class="footer-middle-list-item"><a href="/contact/">Contact Us</a> </li>
+            <li class="footer-middle-list-item"><a href="/login/">Log In</a> </li>
           </ul>
         </div>
         <div class="footer-middle">
@@ -862,7 +861,7 @@ background-color: #0056b3;
           <p class="footer-links">
           <h2 class="footer-heading">Contact Us</h2>
           <p class="footer-bottom-tagline"></p>
-          <a class="footer-contact-button" href="contactus.html">Contact</a>
+          <a class="footer-contact-button" href="/contact/">Contact</a>
           </p>
         </div>
       </div>

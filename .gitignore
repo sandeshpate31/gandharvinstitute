@@ -1,0 +1,14 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.vercel/
+staticfiles/
+db.sqlite3
+settings_backup_*.py
+.navigation_backup_*/
+.dashboard_fix_backup_*/
+.urlfix_backup_*/
