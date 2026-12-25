@@ -203,3 +203,19 @@ if os.environ.get('VERCEL'):
             'NAME': tmp_db,
         }
     }
+
+import os
+import shutil
+
+# Vercel par /var/task read-only hota hai, isliye db.sqlite3 ko /tmp mein copy karo
+if os.environ.get('VERCEL') or str(BASE_DIR).startswith('/var/task'):
+    tmp_db = '/tmp/db.sqlite3'
+    src_db = BASE_DIR / 'db.sqlite3'
+    if src_db.exists() and not os.path.exists(tmp_db):
+        shutil.copy2(src_db, tmp_db)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': tmp_db,
+        }
+    }
