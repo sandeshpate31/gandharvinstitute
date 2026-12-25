@@ -1,11 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "proxy": {
-    "entrypoint": "proxy:proxy"
-  },
-  "functions": {
-    "**/*.py": {
-      "excludeFiles": "{media,Screenshots,staticfiles,node_modules,.venv,venv,__pycache__}/**"
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
