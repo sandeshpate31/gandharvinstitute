@@ -1,5 +1,12 @@
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+node_modules/
+.git/
+media/
 Screenshots/
-.navigation_backup_*/
-.dashboard_fix_backup_*/
-.urlfix_backup_*/
-settings_backup_*.py
+staticfiles/
+*.sqlite3
+*.log
