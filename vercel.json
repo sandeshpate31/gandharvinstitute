@@ -1,8 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "proxy": {
+    "entrypoint": "proxy:proxy"
+  },
   "functions": {
-    "gandharvinstitute/wsgi.py": {
-      "excludeFiles": "{Screenshots/**,static/**,staticfiles/**,.navigation_backup_*/**, .dashboard_fix_backup_*/**, .urlfix_backup_*/**}"
+    "**/*.py": {
+      "excludeFiles": "{media,Screenshots,staticfiles,node_modules,.venv,venv,__pycache__}/**"
     }
   }
 }
